@@ -1,0 +1,2839 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<robot generator="Robot 7.4.2 (Python 3.14.4 on darwin)" generated="2026-04-21T18:23:56.696317" rpa="false" schemaversion="5">
+<suite id="s1" name="Tests" source="/Users/tejasbuva/uds-ecu-test-suite/tests">
+<suite id="s1-s1" name="Session Management" source="/Users/tejasbuva/uds-ecu-test-suite/tests/01__session_management.robot">
+<kw name="Open ECU Connection" owner="uds_keywords" type="SETUP">
+<kw name="Open Can Channel" owner="UDSLibrary">
+<msg time="2026-04-21T18:23:56.716533" level="INFO">[CAN] Channel virtual_can0 opened at 500000 baud</msg>
+<arg>virtual_can0</arg>
+<arg>500000</arg>
+<status status="PASS" start="2026-04-21T18:23:56.716449" elapsed="0.000107"/>
+</kw>
+<doc>Opens virtual CAN channel to ECU</doc>
+<status status="PASS" start="2026-04-21T18:23:56.716302" elapsed="0.000284"/>
+</kw>
+<test id="s1-s1-t1" name="TC_SESSION_001: Switch To Extended Diagnostic Session" line="9">
+<kw name="Switch To Extended Diagnostic Session" owner="uds_keywords">
+<kw name="Send Uds Request" owner="UDSLibrary">
+<msg time="2026-04-21T18:23:56.772187" level="INFO">${response} = (80, 'extended')</msg>
+<var>${response}</var>
+<arg>${0x10}</arg>
+<arg>sub_function=${0x03}</arg>
+<status status="PASS" start="2026-04-21T18:23:56.716858" elapsed="0.055347"/>
+</kw>
+<kw name="Response Should Be Positive" owner="UDSLibrary">
+<arg>${response}</arg>
+<status status="PASS" start="2026-04-21T18:23:56.772258" elapsed="0.000058"/>
+</kw>
+<return>
+<value>${response}</value>
+<status status="PASS" start="2026-04-21T18:23:56.772336" elapsed="0.000024"/>
+</return>
+<msg time="2026-04-21T18:23:56.772418" level="INFO">${resp} = (80, 'extended')</msg>
+<var>${resp}</var>
+<doc>Sends DSC request to switch to extended session (0x10 0x03)</doc>
+<status status="PASS" start="2026-04-21T18:23:56.716782" elapsed="0.055646"/>
+</kw>
+<kw name="Response Data Should Contain" owner="UDSLibrary">
+<arg>${resp}</arg>
+<arg>extended</arg>
+<status status="PASS" start="2026-04-21T18:23:56.772485" elapsed="0.000044"/>
+</kw>
+<doc>Verify ECU accepts session change to Extended (0x03)</doc>
+<tag>regression</tag>
+<tag>session</tag>
+<tag>smoke</tag>
+<status status="PASS" start="2026-04-21T18:23:56.716611" elapsed="0.055973"/>
+</test>
+<test id="s1-s1-t2" name="TC_SESSION_002: Switch To Programming Session" line="15">
+<kw name="Switch To Programming Session" owner="uds_keywords">
+<kw name="Send Uds Request" owner="UDSLibrary">
+<msg time="2026-04-21T18:23:56.828218" level="INFO">${response} = (80, 'programming')</msg>
+<var>${response}</var>
+<arg>${0x10}</arg>
+<arg>sub_function=${0x02}</arg>
+<status status="PASS" start="2026-04-21T18:23:56.772923" elapsed="0.055322"/>
+</kw>
+<kw name="Response Should Be Positive" owner="UDSLibrary">
+<arg>${response}</arg>
+<status status="PASS" start="2026-04-21T18:23:56.828298" elapsed="0.000061"/>
+</kw>
+<return>
+<value>${response}</value>
+<status status="PASS" start="2026-04-21T18:23:56.828383" elapsed="0.000023"/>
+</return>
+<msg time="2026-04-21T18:23:56.828473" level="INFO">${resp} = (80, 'programming')</msg>
+<var>${resp}</var>
+<doc>Sends DSC request to switch to programming session (0x10 0x02)</doc>
+<status status="PASS" start="2026-04-21T18:23:56.772845" elapsed="0.055641"/>
+</kw>
+<kw name="Response Data Should Contain" owner="UDSLibrary">
+<arg>${resp}</arg>
+<arg>programming</arg>
+<status status="PASS" start="2026-04-21T18:23:56.828550" elapsed="0.000060"/>
+</kw>
+<doc>Verify ECU accepts session change to Programming (0x02)</doc>
+<tag>regression</tag>
+<tag>session</tag>
+<status status="PASS" start="2026-04-21T18:23:56.772668" elapsed="0.056006"/>
+</test>
+<test id="s1-s1-t3" name="TC_SESSION_003: ECU Hard Reset Returns To Default Session" line="21">
+<kw name="Switch To Extended Diagnostic Session" owner="uds_keywords">
+<kw name="Send Uds Request" owner="UDSLibrary">
+<msg time="2026-04-21T18:23:56.884584" level="INFO">${response} = (80, 'extended')</msg>
+<var>${response}</var>
+<arg>${0x10}</arg>
+<arg>sub_function=${0x03}</arg>
+<status status="PASS" start="2026-04-21T18:23:56.829101" elapsed="0.055541"/>
+</kw>
+<kw name="Response Should Be Positive" owner="UDSLibrary">
+<arg>${response}</arg>
+<status status="PASS" start="2026-04-21T18:23:56.884801" elapsed="0.000162"/>
+</kw>
+<return>
+<value>${response}</value>
+<status status="PASS" start="2026-04-21T18:23:56.885011" elapsed="0.000045"/>
+</return>
+<doc>Sends DSC request to switch to extended session (0x10 0x03)</doc>
+<status status="PASS" start="2026-04-21T18:23:56.829000" elapsed="0.056144"/>
+</kw>
+<kw name="Reset ECU" owner="uds_keywords">
+<kw name="Send Uds Request" owner="UDSLibrary">
+<msg time="2026-04-21T18:23:56.941136" level="INFO">${response} = (81, 'resetSuccessful')</msg>
+<var>${response}</var>
+<arg>${0x11}</arg>
+<status status="PASS" start="2026-04-21T18:23:56.885557" elapsed="0.055685"/>
+</kw>
+<kw name="Response Should Be Positive" owner="UDSLibrary">
+<arg>${response}</arg>
+<status status="PASS" start="2026-04-21T18:23:56.941524" elapsed="0.000340"/>
+</kw>
+<doc>Triggers ECU hard reset via service 0x11</doc>
+<status status="PASS" start="2026-04-21T18:23:56.885342" elapsed="0.056639"/>
+</kw>
+<kw name="Send Uds Request" owner="UDSLibrary">
+<msg time="2026-04-21T18:23:56.998030" level="INFO">${resp} = (80, 'default')</msg>
+<var>${resp}</var>
+<arg>${0x10}</arg>
+<arg>sub_function=${0x01}</arg>
+<status status="PASS" start="2026-04-21T18:23:56.942275" elapsed="0.055845"/>
+</kw>
+<kw name="Response Should Be Positive" owner="UDSLibrary">
+<arg>${resp}</arg>
+<status status="PASS" start="2026-04-21T18:23:56.998472" elapsed="0.000253"/>
+</kw>
+<kw name="Response Data Should Contain" owner="UDSLibrary">
+<arg>${resp}</arg>
+<arg>default</arg>
+<status status="PASS" start="2026-04-21T18:23:56.998914" elapsed="0.000182"/>
+</kw>
+<doc>Verify ECU resets to default session after 0x11 reset</doc>
+<tag>regression</tag>
+<tag>session</tag>
+<status status="PASS" start="2026-04-21T18:23:56.828770" elapsed="0.170520"/>
+</test>
+<kw name="Close ECU Connection" owner="uds_keywords" type="TEARDOWN">
+<kw name="Close Can Channel" owner="UDSLibrary">
+<msg time="2026-04-21T18:23:57.000401" level="INFO">[CAN] Channel closed</msg>
+<status status="PASS" start="2026-04-21T18:23:57.000309" elapsed="0.000137"/>
+</kw>
+<doc>Closes CAN channel</doc>
+<status status="PASS" start="2026-04-21T18:23:57.000084" elapsed="0.000423"/>
+</kw>
+<doc>UDS Session Management Tests — ISO 14229 Service 0x10
+Validates ECU session transitions: Default, Extended, Programming</doc>
+<status status="PASS" start="2026-04-21T18:23:56.711928" elapsed="0.288610"/>
+</suite>
+<suite id="s1-s2" name="Dtc Management" source="/Users/tejasbuva/uds-ecu-test-suite/tests/02__dtc_management.robot">
+<kw name="Open ECU Connection" owner="uds_keywords" type="SETUP">
+<kw name="Open Can Channel" owner="UDSLibrary">
+<msg time="2026-04-21T18:23:57.003538" level="INFO">[CAN] Channel virtual_can0 opened at 500000 baud</msg>
+<arg>virtual_can0</arg>
+<arg>500000</arg>
+<status status="PASS" start="2026-04-21T18:23:57.003342" elapsed="0.000231"/>
+</kw>
+<doc>Opens virtual CAN channel to ECU</doc>
+<status status="PASS" start="2026-04-21T18:23:57.003214" elapsed="0.000402"/>
+</kw>
+<test id="s1-s2-t1" name="TC_DTC_001: Read Stored DTCs From ECU" line="9">
+<kw name="Read DTC List" owner="uds_keywords">
+<kw name="Send Uds Request" owner="UDSLibrary">
+<msg time="2026-04-21T18:23:57.059208" level="INFO">${response} = (89, ['P0100', 'P0200', 'P0300'])</msg>
+<var>${response}</var>
+<arg>${0x19}</arg>
+<status status="PASS" start="2026-04-21T18:23:57.004259" elapsed="0.055043"/>
+</kw>
+<kw name="Response Should Be Positive" owner="UDSLibrary">
+<arg>${response}</arg>
+<status status="PASS" start="2026-04-21T18:23:57.059615" elapsed="0.000311"/>
+</kw>
+<return>
+<value>${response}</value>
+<status status="PASS" start="2026-04-21T18:23:57.060024" elapsed="0.000102"/>
+</return>
+<msg time="2026-04-21T18:23:57.060385" level="INFO">${resp} = (89, ['P0100', 'P0200', 'P0300'])</msg>
+<var>${resp}</var>
+<doc>Reads all stored DTCs via service 0x19</doc>
+<status status="PASS" start="2026-04-21T18:23:57.004113" elapsed="0.056317"/>
+</kw>
+<kw name="Response Data Should Contain" owner="UDSLibrary">
+<arg>${resp}</arg>
+<arg>P0100</arg>
+<status status="PASS" start="2026-04-21T18:23:57.060715" elapsed="0.000197"/>
+</kw>
+<doc>Verify ECU returns stored DTC list via service 0x19</doc>
+<tag>dtc</tag>
+<tag>regression</tag>
+<tag>smoke</tag>
+<status status="PASS" start="2026-04-21T18:23:57.003664" elapsed="0.057547"/>
+</test>
+<test id="s1-s2-t2" name="TC_DTC_002: Verify Known DTC Is Present" line="15">
+<kw name="Read DTC List" owner="uds_keywords">
+<kw name="Send Uds Request" owner="UDSLibrary">
+<msg time="2026-04-21T18:23:57.117819" level="INFO">${response} = (89, ['P0100', 'P0200', 'P0300'])</msg>
+<var>${response}</var>
+<arg>${0x19}</arg>
+<status status="PASS" start="2026-04-21T18:23:57.062579" elapsed="0.055332"/>
+</kw>
+<kw name="Response Should Be Positive" owner="UDSLibrary">
+<arg>${response}</arg>
+<status status="PASS" start="2026-04-21T18:23:57.118203" elapsed="0.000295"/>
+</kw>
+<return>
+<value>${response}</value>
+<status status="PASS" start="2026-04-21T18:23:57.118577" elapsed="0.000076"/>
+</return>
+<msg time="2026-04-21T18:23:57.118863" level="INFO">${resp} = (89, ['P0100', 'P0200', 'P0300'])</msg>
+<var>${resp}</var>
+<doc>Reads all stored DTCs via service 0x19</doc>
+<status status="PASS" start="2026-04-21T18:23:57.062332" elapsed="0.056563"/>
+</kw>
+<kw name="Response Data Should Contain" owner="UDSLibrary">
+<arg>${resp}</arg>
+<arg>P0200</arg>
+<status status="PASS" start="2026-04-21T18:23:57.119152" elapsed="0.000177"/>
+</kw>
+<doc>Confirm specific DTC P0200 is active in ECU memory</doc>
+<tag>dtc</tag>
+<tag>regression</tag>
+<status status="PASS" start="2026-04-21T18:23:57.061559" elapsed="0.057967"/>
+</test>
+<test id="s1-s2-t3" name="TC_DTC_003: Clear All DTCs And Verify Empty" line="21">
+<kw name="Clear All DTCs" owner="uds_keywords">
+<kw name="Send Uds Request" owner="UDSLibrary">
+<msg time="2026-04-21T18:23:57.176545" level="INFO">${response} = (84, 'dtcCleared')</msg>
+<var>${response}</var>
+<arg>${0x14}</arg>
+<status status="PASS" start="2026-04-21T18:23:57.120736" elapsed="0.055920"/>
+</kw>
+<kw name="Response Should Be Positive" owner="UDSLibrary">
+<arg>${response}</arg>
+<status status="PASS" start="2026-04-21T18:23:57.176991" elapsed="0.000328"/>
+</kw>
+<doc>Clears all DTCs via service 0x14</doc>
+<status status="PASS" start="2026-04-21T18:23:57.120425" elapsed="0.057005"/>
+</kw>
+<kw name="Read DTC List" owner="uds_keywords">
+<kw name="Send Uds Request" owner="UDSLibrary">
+<msg time="2026-04-21T18:23:57.233321" level="INFO">${response} = (89, [])</msg>
+<var>${response}</var>
+<arg>${0x19}</arg>
+<status status="PASS" start="2026-04-21T18:23:57.178283" elapsed="0.055135"/>
+</kw>
+<kw name="Response Should Be Positive" owner="UDSLibrary">
+<arg>${response}</arg>
+<status status="PASS" start="2026-04-21T18:23:57.233685" elapsed="0.000248"/>
+</kw>
+<return>
+<value>${response}</value>
+<status status="PASS" start="2026-04-21T18:23:57.234001" elapsed="0.000067"/>
+</return>
+<msg time="2026-04-21T18:23:57.234227" level="INFO">${resp} = (89, [])</msg>
+<var>${resp}</var>
+<doc>Reads all stored DTCs via service 0x19</doc>
+<status status="PASS" start="2026-04-21T18:23:57.177865" elapsed="0.056388"/>
+</kw>
+<kw name="Get Response Data" owner="UDSLibrary">
+<msg time="2026-04-21T18:23:57.234652" level="INFO">${data} = []</msg>
+<var>${data}</var>
+<arg>${resp}</arg>
+<status status="PASS" start="2026-04-21T18:23:57.234478" elapsed="0.000197"/>
+</kw>
+<kw name="Should Be Empty" owner="BuiltIn">
+<msg time="2026-04-21T18:23:57.235651" level="INFO">Length is 0.</msg>
+<arg>${data}</arg>
+<doc>Verifies that the given item is empty.</doc>
+<status status="PASS" start="2026-04-21T18:23:57.234824" elapsed="0.000881"/>
+</kw>
+<doc>Clear DTCs via 0x14 and confirm list is empty</doc>
+<tag>dtc</tag>
+<tag>regression</tag>
+<status status="PASS" start="2026-04-21T18:23:57.119755" elapsed="0.116150"/>
+</test>
+<kw name="Close ECU Connection" owner="uds_keywords" type="TEARDOWN">
+<kw name="Close Can Channel" owner="UDSLibrary">
+<msg time="2026-04-21T18:23:57.236801" level="INFO">[CAN] Channel closed</msg>
+<status status="PASS" start="2026-04-21T18:23:57.236718" elapsed="0.000121"/>
+</kw>
+<doc>Closes CAN channel</doc>
+<status status="PASS" start="2026-04-21T18:23:57.236495" elapsed="0.000392"/>
+</kw>
+<doc>UDS DTC Management Tests — ISO 14229 Service 0x19 / 0x14
+Validates fault code read, verification, and clear operations</doc>
+<status status="PASS" start="2026-04-21T18:23:57.001290" elapsed="0.235629"/>
+</suite>
+<suite id="s1-s3" name="Ecu Programming" source="/Users/tejasbuva/uds-ecu-test-suite/tests/03__ecu_programming.robot">
+<kw name="Open ECU Connection" owner="uds_keywords" type="SETUP">
+<kw name="Open Can Channel" owner="UDSLibrary">
+<msg time="2026-04-21T18:23:57.239978" level="INFO">[CAN] Channel virtual_can0 opened at 500000 baud</msg>
+<arg>virtual_can0</arg>
+<arg>500000</arg>
+<status status="PASS" start="2026-04-21T18:23:57.239794" elapsed="0.000218"/>
+</kw>
+<doc>Opens virtual CAN channel to ECU</doc>
+<status status="PASS" start="2026-04-21T18:23:57.239662" elapsed="0.000394"/>
+</kw>
+<test id="s1-s3-t1" name="TC_PROG_001: Enter Programming Session Successfully" line="9">
+<kw name="Switch To Programming Session" owner="uds_keywords">
+<kw name="Send Uds Request" owner="UDSLibrary">
+<msg time="2026-04-21T18:23:57.296637" level="INFO">${response} = (80, 'programming')</msg>
+<var>${response}</var>
+<arg>${0x10}</arg>
+<arg>sub_function=${0x02}</arg>
+<status status="PASS" start="2026-04-21T18:23:57.240708" elapsed="0.056037"/>
+</kw>
+<kw name="Response Should Be Positive" owner="UDSLibrary">
+<arg>${response}</arg>
+<status status="PASS" start="2026-04-21T18:23:57.297077" elapsed="0.000336"/>
+</kw>
+<return>
+<value>${response}</value>
+<status status="PASS" start="2026-04-21T18:23:57.297512" elapsed="0.000092"/>
+</return>
+<msg time="2026-04-21T18:23:57.297844" level="INFO">${resp} = (80, 'programming')</msg>
+<var>${resp}</var>
+<doc>Sends DSC request to switch to programming session (0x10 0x02)</doc>
+<status status="PASS" start="2026-04-21T18:23:57.240560" elapsed="0.057325"/>
+</kw>
+<kw name="Response Data Should Contain" owner="UDSLibrary">
+<arg>${resp}</arg>
+<arg>programming</arg>
+<status status="PASS" start="2026-04-21T18:23:57.298185" elapsed="0.000210"/>
+</kw>
+<doc>Verify ECU transitions to programming session</doc>
+<tag>programming</tag>
+<tag>smoke</tag>
+<status status="PASS" start="2026-04-21T18:23:57.240104" elapsed="0.058511"/>
+</test>
+<test id="s1-s3-t2" name="TC_PROG_002: Security Access Seed-Key Exchange" line="15">
+<kw name="Switch To Programming Session" owner="uds_keywords">
+<kw name="Send Uds Request" owner="UDSLibrary">
+<msg time="2026-04-21T18:23:57.355757" level="INFO">${response} = (80, 'programming')</msg>
+<var>${response}</var>
+<arg>${0x10}</arg>
+<arg>sub_function=${0x02}</arg>
+<status status="PASS" start="2026-04-21T18:23:57.299752" elapsed="0.056102"/>
+</kw>
+<kw name="Response Should Be Positive" owner="UDSLibrary">
+<arg>${response}</arg>
+<status status="PASS" start="2026-04-21T18:23:57.356192" elapsed="0.000327"/>
+</kw>
+<return>
+<value>${response}</value>
+<status status="PASS" start="2026-04-21T18:23:57.356618" elapsed="0.000100"/>
+</return>
+<doc>Sends DSC request to switch to programming session (0x10 0x02)</doc>
+<status status="PASS" start="2026-04-21T18:23:57.299494" elapsed="0.057443"/>
+</kw>
+<kw name="Unlock Security Access" owner="uds_keywords">
+<kw name="Send Uds Request" owner="UDSLibrary">
+<msg time="2026-04-21T18:23:57.411952" level="INFO">${seed_resp} = (103, 'seed:A1B2C3D4')</msg>
+<var>${seed_resp}</var>
+<arg>${0x27}</arg>
+<arg>sub_function=${0x01}</arg>
+<status status="PASS" start="2026-04-21T18:23:57.357798" elapsed="0.054265"/>
+</kw>
+<kw name="Response Should Be Positive" owner="UDSLibrary">
+<arg>${seed_resp}</arg>
+<status status="PASS" start="2026-04-21T18:23:57.412421" elapsed="0.000361"/>
+</kw>
+<kw name="Send Uds Request" owner="UDSLibrary">
+<msg time="2026-04-21T18:23:57.467378" level="INFO">${key_resp} = (103, 'accessGranted')</msg>
+<var>${key_resp}</var>
+<arg>${0x27}</arg>
+<arg>sub_function=${0x02}</arg>
+<status status="PASS" start="2026-04-21T18:23:57.412940" elapsed="0.054515"/>
+</kw>
+<kw name="Response Should Be Positive" owner="UDSLibrary">
+<arg>${key_resp}</arg>
+<status status="PASS" start="2026-04-21T18:23:57.467708" elapsed="0.000248"/>
+</kw>
+<return>
+<value>${key_resp}</value>
+<status status="PASS" start="2026-04-21T18:23:57.468106" elapsed="0.000089"/>
+</return>
+<msg time="2026-04-21T18:23:57.468423" level="INFO">${resp} = (103, 'accessGranted')</msg>
+<var>${resp}</var>
+<doc>Performs seed-key security access (0x27)</doc>
+<status status="PASS" start="2026-04-21T18:23:57.357404" elapsed="0.111060"/>
+</kw>
+<kw name="Response Data Should Contain" owner="UDSLibrary">
+<arg>${resp}</arg>
+<arg>accessGranted</arg>
+<status status="PASS" start="2026-04-21T18:23:57.468723" elapsed="0.000175"/>
+</kw>
+<doc>Verify seed request and key response via service 0x27</doc>
+<tag>programming</tag>
+<tag>regression</tag>
+<tag>security</tag>
+<status status="PASS" start="2026-04-21T18:23:57.298857" elapsed="0.170237"/>
+</test>
+<test id="s1-s3-t3" name="TC_PROG_003: Request Download Accepted In Programming Session" line="22">
+<kw name="Switch To Programming Session" owner="uds_keywords">
+<kw name="Send Uds Request" owner="UDSLibrary">
+<msg time="2026-04-21T18:23:57.526282" level="INFO">${response} = (80, 'programming')</msg>
+<var>${response}</var>
+<arg>${0x10}</arg>
+<arg>sub_function=${0x02}</arg>
+<status status="PASS" start="2026-04-21T18:23:57.470214" elapsed="0.056185"/>
+</kw>
+<kw name="Response Should Be Positive" owner="UDSLibrary">
+<arg>${response}</arg>
+<status status="PASS" start="2026-04-21T18:23:57.526746" elapsed="0.000318"/>
+</kw>
+<return>
+<value>${response}</value>
+<status status="PASS" start="2026-04-21T18:23:57.527153" elapsed="0.000099"/>
+</return>
+<doc>Sends DSC request to switch to programming session (0x10 0x02)</doc>
+<status status="PASS" start="2026-04-21T18:23:57.469991" elapsed="0.057454"/>
+</kw>
+<kw name="Unlock Security Access" owner="uds_keywords">
+<kw name="Send Uds Request" owner="UDSLibrary">
+<msg time="2026-04-21T18:23:57.582856" level="INFO">${seed_resp} = (103, 'seed:A1B2C3D4')</msg>
+<var>${seed_resp}</var>
+<arg>${0x27}</arg>
+<arg>sub_function=${0x01}</arg>
+<status status="PASS" start="2026-04-21T18:23:57.528334" elapsed="0.054633"/>
+</kw>
+<kw name="Response Should Be Positive" owner="UDSLibrary">
+<arg>${seed_resp}</arg>
+<status status="PASS" start="2026-04-21T18:23:57.583287" elapsed="0.000305"/>
+</kw>
+<kw name="Send Uds Request" owner="UDSLibrary">
+<msg time="2026-04-21T18:23:57.639953" level="INFO">${key_resp} = (103, 'accessGranted')</msg>
+<var>${key_resp}</var>
+<arg>${0x27}</arg>
+<arg>sub_function=${0x02}</arg>
+<status status="PASS" start="2026-04-21T18:23:57.583743" elapsed="0.056268"/>
+</kw>
+<kw name="Response Should Be Positive" owner="UDSLibrary">
+<arg>${key_resp}</arg>
+<status status="PASS" start="2026-04-21T18:23:57.640205" elapsed="0.000205"/>
+</kw>
+<return>
+<value>${key_resp}</value>
+<status status="PASS" start="2026-04-21T18:23:57.640492" elapsed="0.000095"/>
+</return>
+<doc>Performs seed-key security access (0x27)</doc>
+<status status="PASS" start="2026-04-21T18:23:57.527900" elapsed="0.112882"/>
+</kw>
+<kw name="Send Uds Request" owner="UDSLibrary">
+<msg time="2026-04-21T18:23:57.696884" level="INFO">${resp} = (116, 'downloadAccepted')</msg>
+<var>${resp}</var>
+<arg>${0x34}</arg>
+<status status="PASS" start="2026-04-21T18:23:57.641037" elapsed="0.055938"/>
+</kw>
+<kw name="Response Should Be Positive" owner="UDSLibrary">
+<arg>${resp}</arg>
+<status status="PASS" start="2026-04-21T18:23:57.697368" elapsed="0.000300"/>
+</kw>
+<kw name="Response Data Should Contain" owner="UDSLibrary">
+<arg>${resp}</arg>
+<arg>downloadAccepted</arg>
+<status status="PASS" start="2026-04-21T18:23:57.697856" elapsed="0.000187"/>
+</kw>
+<doc>Verify 0x34 RequestDownload accepted after session + security</doc>
+<tag>programming</tag>
+<tag>regression</tag>
+<status status="PASS" start="2026-04-21T18:23:57.469312" elapsed="0.228950"/>
+</test>
+<test id="s1-s3-t4" name="TC_PROG_004: Request Download Rejected Outside Programming Session" line="31">
+<kw name="Reset ECU" owner="uds_keywords">
+<kw name="Send Uds Request" owner="UDSLibrary">
+<msg time="2026-04-21T18:23:57.756143" level="INFO">${response} = (81, 'resetSuccessful')</msg>
+<var>${response}</var>
+<arg>${0x11}</arg>
+<status status="PASS" start="2026-04-21T18:23:57.700078" elapsed="0.056169"/>
+</kw>
+<kw name="Response Should Be Positive" owner="UDSLibrary">
+<arg>${response}</arg>
+<status status="PASS" start="2026-04-21T18:23:57.756524" elapsed="0.000310"/>
+</kw>
+<doc>Triggers ECU hard reset via service 0x11</doc>
+<status status="PASS" start="2026-04-21T18:23:57.699717" elapsed="0.057232"/>
+</kw>
+<kw name="Send Uds Request" owner="UDSLibrary">
+<msg time="2026-04-21T18:23:57.813173" level="INFO">${resp} = (127, 'conditionsNotCorrect')</msg>
+<var>${resp}</var>
+<arg>${0x34}</arg>
+<status status="PASS" start="2026-04-21T18:23:57.757222" elapsed="0.056048"/>
+</kw>
+<kw name="Get Response Code" owner="UDSLibrary">
+<msg time="2026-04-21T18:23:57.814016" level="INFO">${code} = 127</msg>
+<var>${code}</var>
+<arg>${resp}</arg>
+<status status="PASS" start="2026-04-21T18:23:57.813680" elapsed="0.000379"/>
+</kw>
+<kw name="Should Be Equal As Integers" owner="BuiltIn">
+<arg>${code}</arg>
+<arg>${0x7F}</arg>
+<doc>Fails if objects are unequal after converting them to integers.</doc>
+<status status="PASS" start="2026-04-21T18:23:57.814306" elapsed="0.001064"/>
+</kw>
+<doc>Verify 0x34 is rejected in default session (negative response expected)</doc>
+<tag>negative</tag>
+<tag>programming</tag>
+<status status="PASS" start="2026-04-21T18:23:57.698606" elapsed="0.116962"/>
+</test>
+<kw name="Close ECU Connection" owner="uds_keywords" type="TEARDOWN">
+<kw name="Close Can Channel" owner="UDSLibrary">
+<msg time="2026-04-21T18:23:57.816429" level="INFO">[CAN] Channel closed</msg>
+<status status="PASS" start="2026-04-21T18:23:57.816341" elapsed="0.000128"/>
+</kw>
+<doc>Closes CAN channel</doc>
+<status status="PASS" start="2026-04-21T18:23:57.816115" elapsed="0.000413"/>
+</kw>
+<doc>UDS ECU Programming Sequence Tests — ISO 14229 Service 0x34
+Validates programming session entry, security access, and download request</doc>
+<status status="PASS" start="2026-04-21T18:23:57.237624" elapsed="0.578937"/>
+</suite>
+<suite id="s1-s4" name="Infotainment Domain" source="/Users/tejasbuva/uds-ecu-test-suite/tests/04__infotainment_domain.robot">
+<kw name="Open ECU Connection" owner="uds_keywords" type="SETUP">
+<kw name="Open Can Channel" owner="UDSLibrary">
+<msg time="2026-04-21T18:23:57.822531" level="INFO">[CAN] Channel virtual_can0 opened at 500000 baud</msg>
+<arg>virtual_can0</arg>
+<arg>500000</arg>
+<status status="PASS" start="2026-04-21T18:23:57.822330" elapsed="0.000239"/>
+</kw>
+<doc>Opens virtual CAN channel to ECU</doc>
+<status status="PASS" start="2026-04-21T18:23:57.822190" elapsed="0.000431"/>
+</kw>
+<test id="s1-s4-t1" name="TC_IVI_001: Read Audio Volume Level" line="27">
+<kw name="Read DID" owner="uds_keywords">
+<kw name="Send Uds Request" owner="UDSLibrary">
+<msg time="2026-04-21T18:23:57.874381" level="INFO">${response} = (98, '15')</msg>
+<var>${response}</var>
+<arg>${0x22}</arg>
+<arg>data=${did}</arg>
+<status status="PASS" start="2026-04-21T18:23:57.823302" elapsed="0.051151"/>
+</kw>
+<kw name="Response Should Be Positive" owner="UDSLibrary">
+<arg>${response}</arg>
+<status status="PASS" start="2026-04-21T18:23:57.874675" elapsed="0.000212"/>
+</kw>
+<return>
+<value>${response}</value>
+<status status="PASS" start="2026-04-21T18:23:57.874949" elapsed="0.000093"/>
+</return>
+<msg time="2026-04-21T18:23:57.875308" level="INFO">${resp} = (98, '15')</msg>
+<var>${resp}</var>
+<arg>${DID_AUDIO_VOLUME}</arg>
+<doc>Reads a Data Identifier via service 0x22</doc>
+<status status="PASS" start="2026-04-21T18:23:57.823105" elapsed="0.052235"/>
+</kw>
+<kw name="Response Should Be Positive" owner="UDSLibrary">
+<arg>${resp}</arg>
+<status status="PASS" start="2026-04-21T18:23:57.875578" elapsed="0.000146"/>
+</kw>
+<kw name="Response Data Should Contain" owner="UDSLibrary">
+<arg>${resp}</arg>
+<arg>15</arg>
+<status status="PASS" start="2026-04-21T18:23:57.875849" elapsed="0.000119"/>
+</kw>
+<doc>Verify audio volume DID returns valid numeric value</doc>
+<tag>audio</tag>
+<tag>infotainment</tag>
+<tag>regression</tag>
+<tag>smoke</tag>
+<status status="PASS" start="2026-04-21T18:23:57.822671" elapsed="0.053493"/>
+</test>
+<test id="s1-s4-t2" name="TC_IVI_002: Write And Verify Audio Volume Change" line="34">
+<kw name="Switch To Extended Diagnostic Session" owner="uds_keywords">
+<kw name="Send Uds Request" owner="UDSLibrary">
+<msg time="2026-04-21T18:23:57.933980" level="INFO">${response} = (80, 'extended')</msg>
+<var>${response}</var>
+<arg>${0x10}</arg>
+<arg>sub_function=${0x03}</arg>
+<status status="PASS" start="2026-04-21T18:23:57.877848" elapsed="0.056236"/>
+</kw>
+<kw name="Response Should Be Positive" owner="UDSLibrary">
+<arg>${response}</arg>
+<status status="PASS" start="2026-04-21T18:23:57.934414" elapsed="0.000282"/>
+</kw>
+<return>
+<value>${response}</value>
+<status status="PASS" start="2026-04-21T18:23:57.934789" elapsed="0.000094"/>
+</return>
+<doc>Sends DSC request to switch to extended session (0x10 0x03)</doc>
+<status status="PASS" start="2026-04-21T18:23:57.877583" elapsed="0.057493"/>
+</kw>
+<kw name="Write DID" owner="uds_keywords">
+<kw name="Write Infotainment Did Request" owner="UDSLibrary">
+<msg time="2026-04-21T18:23:57.991429" level="INFO">${response} = (110, 'writeSuccessful')</msg>
+<var>${response}</var>
+<arg>${did}</arg>
+<arg>${value}</arg>
+<doc>Write an infotainment DID via 0x2E service.</doc>
+<status status="PASS" start="2026-04-21T18:23:57.935965" elapsed="0.055541"/>
+</kw>
+<kw name="Response Should Be Positive" owner="UDSLibrary">
+<arg>${response}</arg>
+<status status="PASS" start="2026-04-21T18:23:57.991781" elapsed="0.000241"/>
+</kw>
+<return>
+<value>${response}</value>
+<status status="PASS" start="2026-04-21T18:23:57.992092" elapsed="0.000077"/>
+</return>
+<arg>${DID_AUDIO_VOLUME}</arg>
+<arg>25</arg>
+<doc>Writes a Data Identifier via service 0x2E</doc>
+<status status="PASS" start="2026-04-21T18:23:57.935506" elapsed="0.056821"/>
+</kw>
+<kw name="Read DID" owner="uds_keywords">
+<kw name="Send Uds Request" owner="UDSLibrary">
+<msg time="2026-04-21T18:23:58.049400" level="INFO">${response} = (98, '25')</msg>
+<var>${response}</var>
+<arg>${0x22}</arg>
+<arg>data=${did}</arg>
+<status status="PASS" start="2026-04-21T18:23:57.993228" elapsed="0.056254"/>
+</kw>
+<kw name="Response Should Be Positive" owner="UDSLibrary">
+<arg>${response}</arg>
+<status status="PASS" start="2026-04-21T18:23:58.049752" elapsed="0.000230"/>
+</kw>
+<return>
+<value>${response}</value>
+<status status="PASS" start="2026-04-21T18:23:58.050052" elapsed="0.000081"/>
+</return>
+<msg time="2026-04-21T18:23:58.050308" level="INFO">${resp} = (98, '25')</msg>
+<var>${resp}</var>
+<arg>${DID_AUDIO_VOLUME}</arg>
+<doc>Reads a Data Identifier via service 0x22</doc>
+<status status="PASS" start="2026-04-21T18:23:57.992751" elapsed="0.057587"/>
+</kw>
+<kw name="Response Data Should Contain" owner="UDSLibrary">
+<arg>${resp}</arg>
+<arg>25</arg>
+<status status="PASS" start="2026-04-21T18:23:58.050586" elapsed="0.000176"/>
+</kw>
+<doc>Write new volume level via 0x2E and confirm via 0x22 readback</doc>
+<tag>audio</tag>
+<tag>infotainment</tag>
+<tag>regression</tag>
+<status status="PASS" start="2026-04-21T18:23:57.876588" elapsed="0.174395"/>
+</test>
+<test id="s1-s4-t3" name="TC_IVI_003: Read Active Audio Source" line="42">
+<kw name="Read DID" owner="uds_keywords">
+<kw name="Send Uds Request" owner="UDSLibrary">
+<msg time="2026-04-21T18:23:58.108833" level="INFO">${response} = (98, 'FM')</msg>
+<var>${response}</var>
+<arg>${0x22}</arg>
+<arg>data=${did}</arg>
+<status status="PASS" start="2026-04-21T18:23:58.052685" elapsed="0.056243"/>
+</kw>
+<kw name="Response Should Be Positive" owner="UDSLibrary">
+<arg>${response}</arg>
+<status status="PASS" start="2026-04-21T18:23:58.109242" elapsed="0.000289"/>
+</kw>
+<return>
+<value>${response}</value>
+<status status="PASS" start="2026-04-21T18:23:58.109613" elapsed="0.000093"/>
+</return>
+<msg time="2026-04-21T18:23:58.109947" level="INFO">${resp} = (98, 'FM')</msg>
+<var>${resp}</var>
+<arg>${DID_AUDIO_SOURCE}</arg>
+<doc>Reads a Data Identifier via service 0x22</doc>
+<status status="PASS" start="2026-04-21T18:23:58.052262" elapsed="0.057720"/>
+</kw>
+<kw name="Response Should Be Positive" owner="UDSLibrary">
+<arg>${resp}</arg>
+<status status="PASS" start="2026-04-21T18:23:58.110231" elapsed="0.000205"/>
+</kw>
+<kw name="Response Data Should Contain" owner="UDSLibrary">
+<arg>${resp}</arg>
+<arg>FM</arg>
+<status status="PASS" start="2026-04-21T18:23:58.110604" elapsed="0.000161"/>
+</kw>
+<doc>Verify current audio source is readable (FM/AM/USB/BT)</doc>
+<tag>audio</tag>
+<tag>infotainment</tag>
+<tag>smoke</tag>
+<tag>tuner</tag>
+<status status="PASS" start="2026-04-21T18:23:58.051335" elapsed="0.059618"/>
+</test>
+<test id="s1-s4-t4" name="TC_IVI_004: Read Tuner Frequency" line="49">
+<kw name="Read DID" owner="uds_keywords">
+<kw name="Send Uds Request" owner="UDSLibrary">
+<msg time="2026-04-21T18:23:58.168016" level="INFO">${response} = (98, '98.3')</msg>
+<var>${response}</var>
+<arg>${0x22}</arg>
+<arg>data=${did}</arg>
+<status status="PASS" start="2026-04-21T18:23:58.112114" elapsed="0.056001"/>
+</kw>
+<kw name="Response Should Be Positive" owner="UDSLibrary">
+<arg>${response}</arg>
+<status status="PASS" start="2026-04-21T18:23:58.168441" elapsed="0.000280"/>
+</kw>
+<return>
+<value>${response}</value>
+<status status="PASS" start="2026-04-21T18:23:58.168803" elapsed="0.000081"/>
+</return>
+<msg time="2026-04-21T18:23:58.169093" level="INFO">${resp} = (98, '98.3')</msg>
+<var>${resp}</var>
+<arg>${DID_TUNER_FREQUENCY}</arg>
+<doc>Reads a Data Identifier via service 0x22</doc>
+<status status="PASS" start="2026-04-21T18:23:58.111828" elapsed="0.057306"/>
+</kw>
+<kw name="Response Should Be Positive" owner="UDSLibrary">
+<arg>${resp}</arg>
+<status status="PASS" start="2026-04-21T18:23:58.169402" elapsed="0.000176"/>
+</kw>
+<kw name="Response Data Should Contain" owner="UDSLibrary">
+<arg>${resp}</arg>
+<arg>98.3</arg>
+<status status="PASS" start="2026-04-21T18:23:58.169731" elapsed="0.000097"/>
+</kw>
+<doc>Verify FM tuner frequency DID returns valid frequency value</doc>
+<tag>audio</tag>
+<tag>infotainment</tag>
+<tag>regression</tag>
+<tag>tuner</tag>
+<status status="PASS" start="2026-04-21T18:23:58.111171" elapsed="0.058796"/>
+</test>
+<test id="s1-s4-t5" name="TC_IVI_005: Switch Audio Source To Bluetooth" line="56">
+<kw name="Switch To Extended Diagnostic Session" owner="uds_keywords">
+<kw name="Send Uds Request" owner="UDSLibrary">
+<msg time="2026-04-21T18:23:58.227136" level="INFO">${response} = (80, 'extended')</msg>
+<var>${response}</var>
+<arg>${0x10}</arg>
+<arg>sub_function=${0x03}</arg>
+<status status="PASS" start="2026-04-21T18:23:58.171072" elapsed="0.056144"/>
+</kw>
+<kw name="Response Should Be Positive" owner="UDSLibrary">
+<arg>${response}</arg>
+<status status="PASS" start="2026-04-21T18:23:58.227476" elapsed="0.000204"/>
+</kw>
+<return>
+<value>${response}</value>
+<status status="PASS" start="2026-04-21T18:23:58.227742" elapsed="0.000071"/>
+</return>
+<doc>Sends DSC request to switch to extended session (0x10 0x03)</doc>
+<status status="PASS" start="2026-04-21T18:23:58.170832" elapsed="0.057096"/>
+</kw>
+<kw name="Write DID" owner="uds_keywords">
+<kw name="Write Infotainment Did Request" owner="UDSLibrary">
+<msg time="2026-04-21T18:23:58.282812" level="INFO">${response} = (110, 'writeSuccessful')</msg>
+<var>${response}</var>
+<arg>${did}</arg>
+<arg>${value}</arg>
+<doc>Write an infotainment DID via 0x2E service.</doc>
+<status status="PASS" start="2026-04-21T18:23:58.228547" elapsed="0.054357"/>
+</kw>
+<kw name="Response Should Be Positive" owner="UDSLibrary">
+<arg>${response}</arg>
+<status status="PASS" start="2026-04-21T18:23:58.283188" elapsed="0.000252"/>
+</kw>
+<return>
+<value>${response}</value>
+<status status="PASS" start="2026-04-21T18:23:58.283516" elapsed="0.000075"/>
+</return>
+<arg>${DID_AUDIO_SOURCE}</arg>
+<arg>BT</arg>
+<doc>Writes a Data Identifier via service 0x2E</doc>
+<status status="PASS" start="2026-04-21T18:23:58.228224" elapsed="0.055533"/>
+</kw>
+<kw name="Read DID" owner="uds_keywords">
+<kw name="Send Uds Request" owner="UDSLibrary">
+<msg time="2026-04-21T18:23:58.340628" level="INFO">${response} = (98, 'BT')</msg>
+<var>${response}</var>
+<arg>${0x22}</arg>
+<arg>data=${did}</arg>
+<status status="PASS" start="2026-04-21T18:23:58.284571" elapsed="0.056141"/>
+</kw>
+<kw name="Response Should Be Positive" owner="UDSLibrary">
+<arg>${response}</arg>
+<status status="PASS" start="2026-04-21T18:23:58.341059" elapsed="0.000259"/>
+</kw>
+<return>
+<value>${response}</value>
+<status status="PASS" start="2026-04-21T18:23:58.341397" elapsed="0.000075"/>
+</return>
+<msg time="2026-04-21T18:23:58.341674" level="INFO">${resp} = (98, 'BT')</msg>
+<var>${resp}</var>
+<arg>${DID_AUDIO_SOURCE}</arg>
+<doc>Reads a Data Identifier via service 0x22</doc>
+<status status="PASS" start="2026-04-21T18:23:58.284157" elapsed="0.057552"/>
+</kw>
+<kw name="Response Data Should Contain" owner="UDSLibrary">
+<arg>${resp}</arg>
+<arg>BT</arg>
+<status status="PASS" start="2026-04-21T18:23:58.341945" elapsed="0.000177"/>
+</kw>
+<doc>Write audio source DID to BT and verify readback</doc>
+<tag>audio</tag>
+<tag>bluetooth</tag>
+<tag>infotainment</tag>
+<tag>regression</tag>
+<status status="PASS" start="2026-04-21T18:23:58.170186" elapsed="0.172142"/>
+</test>
+<test id="s1-s4-t6" name="TC_IVI_010: Read Bluetooth Connection Status" line="66">
+<kw name="Read DID" owner="uds_keywords">
+<kw name="Send Uds Request" owner="UDSLibrary">
+<msg time="2026-04-21T18:23:58.399177" level="INFO">${response} = (98, 'connected')</msg>
+<var>${response}</var>
+<arg>${0x22}</arg>
+<arg>data=${did}</arg>
+<status status="PASS" start="2026-04-21T18:23:58.343377" elapsed="0.055891"/>
+</kw>
+<kw name="Response Should Be Positive" owner="UDSLibrary">
+<arg>${response}</arg>
+<status status="PASS" start="2026-04-21T18:23:58.399571" elapsed="0.000257"/>
+</kw>
+<return>
+<value>${response}</value>
+<status status="PASS" start="2026-04-21T18:23:58.399907" elapsed="0.000075"/>
+</return>
+<msg time="2026-04-21T18:23:58.400191" level="INFO">${resp} = (98, 'connected')</msg>
+<var>${resp}</var>
+<arg>${DID_BT_STATUS}</arg>
+<doc>Reads a Data Identifier via service 0x22</doc>
+<status status="PASS" start="2026-04-21T18:23:58.343139" elapsed="0.057089"/>
+</kw>
+<kw name="Response Should Be Positive" owner="UDSLibrary">
+<arg>${resp}</arg>
+<status status="PASS" start="2026-04-21T18:23:58.400468" elapsed="0.000171"/>
+</kw>
+<kw name="Response Data Should Contain" owner="UDSLibrary">
+<arg>${resp}</arg>
+<arg>connected</arg>
+<status status="PASS" start="2026-04-21T18:23:58.400799" elapsed="0.000155"/>
+</kw>
+<doc>Verify BT status DID returns connected/disconnected state</doc>
+<tag>bluetooth</tag>
+<tag>infotainment</tag>
+<tag>regression</tag>
+<tag>smoke</tag>
+<status status="PASS" start="2026-04-21T18:23:58.342573" elapsed="0.058545"/>
+</test>
+<test id="s1-s4-t7" name="TC_IVI_011: Read Connected Bluetooth Device Name" line="73">
+<kw name="Read DID" owner="uds_keywords">
+<kw name="Send Uds Request" owner="UDSLibrary">
+<msg time="2026-04-21T18:23:58.457947" level="INFO">${response} = (98, 'iPhone_Tejas')</msg>
+<var>${response}</var>
+<arg>${0x22}</arg>
+<arg>data=${did}</arg>
+<status status="PASS" start="2026-04-21T18:23:58.402188" elapsed="0.055829"/>
+</kw>
+<kw name="Response Should Be Positive" owner="UDSLibrary">
+<arg>${response}</arg>
+<status status="PASS" start="2026-04-21T18:23:58.458234" elapsed="0.000214"/>
+</kw>
+<return>
+<value>${response}</value>
+<status status="PASS" start="2026-04-21T18:23:58.458508" elapsed="0.000058"/>
+</return>
+<msg time="2026-04-21T18:23:58.458700" level="INFO">${resp} = (98, 'iPhone_Tejas')</msg>
+<var>${resp}</var>
+<arg>${DID_BT_DEVICE}</arg>
+<doc>Reads a Data Identifier via service 0x22</doc>
+<status status="PASS" start="2026-04-21T18:23:58.401926" elapsed="0.056793"/>
+</kw>
+<kw name="Response Should Be Positive" owner="UDSLibrary">
+<arg>${resp}</arg>
+<status status="PASS" start="2026-04-21T18:23:58.458904" elapsed="0.000108"/>
+</kw>
+<kw name="Response Data Should Contain" owner="UDSLibrary">
+<arg>${resp}</arg>
+<arg>iPhone_Tejas</arg>
+<status status="PASS" start="2026-04-21T18:23:58.459110" elapsed="0.000082"/>
+</kw>
+<doc>Verify paired BT device name is retrievable via DID</doc>
+<tag>bluetooth</tag>
+<tag>infotainment</tag>
+<tag>regression</tag>
+<status status="PASS" start="2026-04-21T18:23:58.401328" elapsed="0.057988"/>
+</test>
+<test id="s1-s4-t8" name="TC_IVI_012: Simulate Bluetooth Disconnection And Verify Status" line="80">
+<kw name="Switch To Extended Diagnostic Session" owner="uds_keywords">
+<kw name="Send Uds Request" owner="UDSLibrary">
+<msg time="2026-04-21T18:23:58.516269" level="INFO">${response} = (80, 'extended')</msg>
+<var>${response}</var>
+<arg>${0x10}</arg>
+<arg>sub_function=${0x03}</arg>
+<status status="PASS" start="2026-04-21T18:23:58.460358" elapsed="0.055993"/>
+</kw>
+<kw name="Response Should Be Positive" owner="UDSLibrary">
+<arg>${response}</arg>
+<status status="PASS" start="2026-04-21T18:23:58.516615" elapsed="0.000238"/>
+</kw>
+<return>
+<value>${response}</value>
+<status status="PASS" start="2026-04-21T18:23:58.516926" elapsed="0.000073"/>
+</return>
+<doc>Sends DSC request to switch to extended session (0x10 0x03)</doc>
+<status status="PASS" start="2026-04-21T18:23:58.460118" elapsed="0.057033"/>
+</kw>
+<kw name="Write DID" owner="uds_keywords">
+<kw name="Write Infotainment Did Request" owner="UDSLibrary">
+<msg time="2026-04-21T18:23:58.573326" level="INFO">${response} = (110, 'writeSuccessful')</msg>
+<var>${response}</var>
+<arg>${did}</arg>
+<arg>${value}</arg>
+<doc>Write an infotainment DID via 0x2E service.</doc>
+<status status="PASS" start="2026-04-21T18:23:58.517870" elapsed="0.055539"/>
+</kw>
+<kw name="Response Should Be Positive" owner="UDSLibrary">
+<arg>${response}</arg>
+<status status="PASS" start="2026-04-21T18:23:58.573685" elapsed="0.000236"/>
+</kw>
+<return>
+<value>${response}</value>
+<status status="PASS" start="2026-04-21T18:23:58.573997" elapsed="0.000074"/>
+</return>
+<arg>${DID_BT_STATUS}</arg>
+<arg>disconnected</arg>
+<doc>Writes a Data Identifier via service 0x2E</doc>
+<status status="PASS" start="2026-04-21T18:23:58.517501" elapsed="0.056735"/>
+</kw>
+<kw name="Read DID" owner="uds_keywords">
+<kw name="Send Uds Request" owner="UDSLibrary">
+<msg time="2026-04-21T18:23:58.631136" level="INFO">${response} = (98, 'disconnected')</msg>
+<var>${response}</var>
+<arg>${0x22}</arg>
+<arg>data=${did}</arg>
+<status status="PASS" start="2026-04-21T18:23:58.575083" elapsed="0.056137"/>
+</kw>
+<kw name="Response Should Be Positive" owner="UDSLibrary">
+<arg>${response}</arg>
+<status status="PASS" start="2026-04-21T18:23:58.631482" elapsed="0.000231"/>
+</kw>
+<return>
+<value>${response}</value>
+<status status="PASS" start="2026-04-21T18:23:58.631787" elapsed="0.000078"/>
+</return>
+<msg time="2026-04-21T18:23:58.632061" level="INFO">${resp} = (98, 'disconnected')</msg>
+<var>${resp}</var>
+<arg>${DID_BT_STATUS}</arg>
+<doc>Reads a Data Identifier via service 0x22</doc>
+<status status="PASS" start="2026-04-21T18:23:58.574665" elapsed="0.057434"/>
+</kw>
+<kw name="Response Data Should Contain" owner="UDSLibrary">
+<arg>${resp}</arg>
+<arg>disconnected</arg>
+<status status="PASS" start="2026-04-21T18:23:58.632336" elapsed="0.000175"/>
+</kw>
+<doc>Write BT status to disconnected and confirm via readback</doc>
+<tag>bluetooth</tag>
+<tag>infotainment</tag>
+<tag>negative</tag>
+<tag>regression</tag>
+<status status="PASS" start="2026-04-21T18:23:58.459508" elapsed="0.173216"/>
+</test>
+<test id="s1-s4-t9" name="TC_IVI_020: Read WiFi Connection Status" line="90">
+<kw name="Read DID" owner="uds_keywords">
+<kw name="Send Uds Request" owner="UDSLibrary">
+<msg time="2026-04-21T18:23:58.690333" level="INFO">${response} = (98, 'connected')</msg>
+<var>${response}</var>
+<arg>${0x22}</arg>
+<arg>data=${did}</arg>
+<status status="PASS" start="2026-04-21T18:23:58.634265" elapsed="0.056152"/>
+</kw>
+<kw name="Response Should Be Positive" owner="UDSLibrary">
+<arg>${response}</arg>
+<status status="PASS" start="2026-04-21T18:23:58.690670" elapsed="0.000213"/>
+</kw>
+<return>
+<value>${response}</value>
+<status status="PASS" start="2026-04-21T18:23:58.690943" elapsed="0.000079"/>
+</return>
+<msg time="2026-04-21T18:23:58.691161" level="INFO">${resp} = (98, 'connected')</msg>
+<var>${resp}</var>
+<arg>${DID_WIFI_STATUS}</arg>
+<doc>Reads a Data Identifier via service 0x22</doc>
+<status status="PASS" start="2026-04-21T18:23:58.633894" elapsed="0.057287"/>
+</kw>
+<kw name="Response Should Be Positive" owner="UDSLibrary">
+<arg>${resp}</arg>
+<status status="PASS" start="2026-04-21T18:23:58.691420" elapsed="0.000107"/>
+</kw>
+<kw name="Response Data Should Contain" owner="UDSLibrary">
+<arg>${resp}</arg>
+<arg>connected</arg>
+<status status="PASS" start="2026-04-21T18:23:58.691628" elapsed="0.000093"/>
+</kw>
+<doc>Verify WiFi status DID returns current connection state</doc>
+<tag>infotainment</tag>
+<tag>regression</tag>
+<tag>smoke</tag>
+<tag>wifi</tag>
+<status status="PASS" start="2026-04-21T18:23:58.633056" elapsed="0.058792"/>
+</test>
+<test id="s1-s4-t10" name="TC_IVI_021: Read Connected WiFi SSID" line="97">
+<kw name="Read DID" owner="uds_keywords">
+<kw name="Send Uds Request" owner="UDSLibrary">
+<msg time="2026-04-21T18:23:58.748894" level="INFO">${response} = (98, 'CarHotspot_VW')</msg>
+<var>${response}</var>
+<arg>${0x22}</arg>
+<arg>data=${did}</arg>
+<status status="PASS" start="2026-04-21T18:23:58.692906" elapsed="0.056094"/>
+</kw>
+<kw name="Response Should Be Positive" owner="UDSLibrary">
+<arg>${response}</arg>
+<status status="PASS" start="2026-04-21T18:23:58.749351" elapsed="0.000302"/>
+</kw>
+<return>
+<value>${response}</value>
+<status status="PASS" start="2026-04-21T18:23:58.749752" elapsed="0.000100"/>
+</return>
+<msg time="2026-04-21T18:23:58.750092" level="INFO">${resp} = (98, 'CarHotspot_VW')</msg>
+<var>${resp}</var>
+<arg>${DID_WIFI_SSID}</arg>
+<doc>Reads a Data Identifier via service 0x22</doc>
+<status status="PASS" start="2026-04-21T18:23:58.692657" elapsed="0.057478"/>
+</kw>
+<kw name="Response Should Be Positive" owner="UDSLibrary">
+<arg>${resp}</arg>
+<status status="PASS" start="2026-04-21T18:23:58.750408" elapsed="0.000181"/>
+</kw>
+<kw name="Response Data Should Contain" owner="UDSLibrary">
+<arg>${resp}</arg>
+<arg>CarHotspot_VW</arg>
+<status status="PASS" start="2026-04-21T18:23:58.750748" elapsed="0.000109"/>
+</kw>
+<doc>Verify connected hotspot SSID is readable via DID</doc>
+<tag>infotainment</tag>
+<tag>regression</tag>
+<tag>wifi</tag>
+<status status="PASS" start="2026-04-21T18:23:58.692060" elapsed="0.058947"/>
+</test>
+<test id="s1-s4-t11" name="TC_IVI_022: Read WiFi Signal Strength" line="104">
+<kw name="Read DID" owner="uds_keywords">
+<kw name="Send Uds Request" owner="UDSLibrary">
+<msg time="2026-04-21T18:23:58.807791" level="INFO">${response} = (98, '-55')</msg>
+<var>${response}</var>
+<arg>${0x22}</arg>
+<arg>data=${did}</arg>
+<status status="PASS" start="2026-04-21T18:23:58.752185" elapsed="0.055683"/>
+</kw>
+<kw name="Response Should Be Positive" owner="UDSLibrary">
+<arg>${response}</arg>
+<status status="PASS" start="2026-04-21T18:23:58.808117" elapsed="0.000195"/>
+</kw>
+<return>
+<value>${response}</value>
+<status status="PASS" start="2026-04-21T18:23:58.808365" elapsed="0.000071"/>
+</return>
+<msg time="2026-04-21T18:23:58.808580" level="INFO">${resp} = (98, '-55')</msg>
+<var>${resp}</var>
+<arg>${DID_WIFI_SIGNAL}</arg>
+<doc>Reads a Data Identifier via service 0x22</doc>
+<status status="PASS" start="2026-04-21T18:23:58.751912" elapsed="0.056689"/>
+</kw>
+<kw name="Response Should Be Positive" owner="UDSLibrary">
+<arg>${resp}</arg>
+<status status="PASS" start="2026-04-21T18:23:58.808775" elapsed="0.000094"/>
+</kw>
+<kw name="Response Data Should Contain" owner="UDSLibrary">
+<arg>${resp}</arg>
+<arg>-55</arg>
+<status status="PASS" start="2026-04-21T18:23:58.808964" elapsed="0.000091"/>
+</kw>
+<doc>Verify WiFi RSSI value is within valid range (-100 to 0 dBm)</doc>
+<tag>infotainment</tag>
+<tag>regression</tag>
+<tag>wifi</tag>
+<status status="PASS" start="2026-04-21T18:23:58.751243" elapsed="0.057942"/>
+</test>
+<test id="s1-s4-t12" name="TC_IVI_030: Read Active Projection Mode" line="113">
+<kw name="Read DID" owner="uds_keywords">
+<kw name="Send Uds Request" owner="UDSLibrary">
+<msg time="2026-04-21T18:23:58.866185" level="INFO">${response} = (98, 'AndroidAuto')</msg>
+<var>${response}</var>
+<arg>${0x22}</arg>
+<arg>data=${did}</arg>
+<status status="PASS" start="2026-04-21T18:23:58.810250" elapsed="0.056049"/>
+</kw>
+<kw name="Response Should Be Positive" owner="UDSLibrary">
+<arg>${response}</arg>
+<status status="PASS" start="2026-04-21T18:23:58.866678" elapsed="0.000348"/>
+</kw>
+<return>
+<value>${response}</value>
+<status status="PASS" start="2026-04-21T18:23:58.867119" elapsed="0.000105"/>
+</return>
+<msg time="2026-04-21T18:23:58.867472" level="INFO">${resp} = (98, 'AndroidAuto')</msg>
+<var>${resp}</var>
+<arg>${DID_PROJECTION_MODE}</arg>
+<doc>Reads a Data Identifier via service 0x22</doc>
+<status status="PASS" start="2026-04-21T18:23:58.809980" elapsed="0.057532"/>
+</kw>
+<kw name="Response Should Be Positive" owner="UDSLibrary">
+<arg>${resp}</arg>
+<status status="PASS" start="2026-04-21T18:23:58.867786" elapsed="0.000118"/>
+</kw>
+<kw name="Response Data Should Contain" owner="UDSLibrary">
+<arg>${resp}</arg>
+<arg>AndroidAuto</arg>
+<status status="PASS" start="2026-04-21T18:23:58.868012" elapsed="0.000098"/>
+</kw>
+<doc>Verify projection mode DID returns AndroidAuto or CarPlay</doc>
+<tag>infotainment</tag>
+<tag>projection</tag>
+<tag>regression</tag>
+<tag>smoke</tag>
+<status status="PASS" start="2026-04-21T18:23:58.809390" elapsed="0.058865"/>
+</test>
+<test id="s1-s4-t13" name="TC_IVI_031: Read Projection Session Status" line="120">
+<kw name="Read DID" owner="uds_keywords">
+<kw name="Send Uds Request" owner="UDSLibrary">
+<msg time="2026-04-21T18:23:58.925299" level="INFO">${response} = (98, 'active')</msg>
+<var>${response}</var>
+<arg>${0x22}</arg>
+<arg>data=${did}</arg>
+<status status="PASS" start="2026-04-21T18:23:58.869405" elapsed="0.055987"/>
+</kw>
+<kw name="Response Should Be Positive" owner="UDSLibrary">
+<arg>${response}</arg>
+<status status="PASS" start="2026-04-21T18:23:58.925650" elapsed="0.000206"/>
+</kw>
+<return>
+<value>${response}</value>
+<status status="PASS" start="2026-04-21T18:23:58.925912" elapsed="0.000070"/>
+</return>
+<msg time="2026-04-21T18:23:58.926128" level="INFO">${resp} = (98, 'active')</msg>
+<var>${resp}</var>
+<arg>${DID_PROJECTION_STATUS}</arg>
+<doc>Reads a Data Identifier via service 0x22</doc>
+<status status="PASS" start="2026-04-21T18:23:58.869133" elapsed="0.057016"/>
+</kw>
+<kw name="Response Should Be Positive" owner="UDSLibrary">
+<arg>${resp}</arg>
+<status status="PASS" start="2026-04-21T18:23:58.926330" elapsed="0.000091"/>
+</kw>
+<kw name="Response Data Should Contain" owner="UDSLibrary">
+<arg>${resp}</arg>
+<arg>active</arg>
+<status status="PASS" start="2026-04-21T18:23:58.926514" elapsed="0.000084"/>
+</kw>
+<doc>Verify projection session is active</doc>
+<tag>infotainment</tag>
+<tag>projection</tag>
+<tag>regression</tag>
+<tag>smoke</tag>
+<status status="PASS" start="2026-04-21T18:23:58.868484" elapsed="0.058255"/>
+</test>
+<test id="s1-s4-t14" name="TC_IVI_032: Switch Projection Mode To CarPlay And Verify" line="127">
+<kw name="Switch To Extended Diagnostic Session" owner="uds_keywords">
+<kw name="Send Uds Request" owner="UDSLibrary">
+<msg time="2026-04-21T18:23:58.983876" level="INFO">${response} = (80, 'extended')</msg>
+<var>${response}</var>
+<arg>${0x10}</arg>
+<arg>sub_function=${0x03}</arg>
+<status status="PASS" start="2026-04-21T18:23:58.927767" elapsed="0.056220"/>
+</kw>
+<kw name="Response Should Be Positive" owner="UDSLibrary">
+<arg>${response}</arg>
+<status status="PASS" start="2026-04-21T18:23:58.984325" elapsed="0.000318"/>
+</kw>
+<return>
+<value>${response}</value>
+<status status="PASS" start="2026-04-21T18:23:58.984734" elapsed="0.000085"/>
+</return>
+<doc>Sends DSC request to switch to extended session (0x10 0x03)</doc>
+<status status="PASS" start="2026-04-21T18:23:58.927564" elapsed="0.057439"/>
+</kw>
+<kw name="Write DID" owner="uds_keywords">
+<kw name="Write Infotainment Did Request" owner="UDSLibrary">
+<msg time="2026-04-21T18:23:59.041506" level="INFO">${response} = (110, 'writeSuccessful')</msg>
+<var>${response}</var>
+<arg>${did}</arg>
+<arg>${value}</arg>
+<doc>Write an infotainment DID via 0x2E service.</doc>
+<status status="PASS" start="2026-04-21T18:23:58.985978" elapsed="0.055610"/>
+</kw>
+<kw name="Response Should Be Positive" owner="UDSLibrary">
+<arg>${response}</arg>
+<status status="PASS" start="2026-04-21T18:23:59.041874" elapsed="0.000251"/>
+</kw>
+<return>
+<value>${response}</value>
+<status status="PASS" start="2026-04-21T18:23:59.042258" elapsed="0.000074"/>
+</return>
+<arg>${DID_PROJECTION_MODE}</arg>
+<arg>CarPlay</arg>
+<doc>Writes a Data Identifier via service 0x2E</doc>
+<status status="PASS" start="2026-04-21T18:23:58.985458" elapsed="0.057018"/>
+</kw>
+<kw name="Read DID" owner="uds_keywords">
+<kw name="Send Uds Request" owner="UDSLibrary">
+<msg time="2026-04-21T18:23:59.099274" level="INFO">${response} = (98, 'CarPlay')</msg>
+<var>${response}</var>
+<arg>${0x22}</arg>
+<arg>data=${did}</arg>
+<status status="PASS" start="2026-04-21T18:23:59.043234" elapsed="0.056142"/>
+</kw>
+<kw name="Response Should Be Positive" owner="UDSLibrary">
+<arg>${response}</arg>
+<status status="PASS" start="2026-04-21T18:23:59.099654" elapsed="0.000256"/>
+</kw>
+<return>
+<value>${response}</value>
+<status status="PASS" start="2026-04-21T18:23:59.099976" elapsed="0.000074"/>
+</return>
+<msg time="2026-04-21T18:23:59.100227" level="INFO">${resp} = (98, 'CarPlay')</msg>
+<var>${resp}</var>
+<arg>${DID_PROJECTION_MODE}</arg>
+<doc>Reads a Data Identifier via service 0x22</doc>
+<status status="PASS" start="2026-04-21T18:23:59.042849" elapsed="0.057408"/>
+</kw>
+<kw name="Response Data Should Contain" owner="UDSLibrary">
+<arg>${resp}</arg>
+<arg>CarPlay</arg>
+<status status="PASS" start="2026-04-21T18:23:59.100510" elapsed="0.000192"/>
+</kw>
+<doc>Write projection mode DID to CarPlay and confirm readback</doc>
+<tag>infotainment</tag>
+<tag>projection</tag>
+<tag>regression</tag>
+<status status="PASS" start="2026-04-21T18:23:58.926941" elapsed="0.173953"/>
+</test>
+<test id="s1-s4-t15" name="TC_IVI_040: Read Display Brightness Level" line="137">
+<kw name="Read DID" owner="uds_keywords">
+<kw name="Send Uds Request" owner="UDSLibrary">
+<msg time="2026-04-21T18:23:59.157816" level="INFO">${response} = (98, '80')</msg>
+<var>${response}</var>
+<arg>${0x22}</arg>
+<arg>data=${did}</arg>
+<status status="PASS" start="2026-04-21T18:23:59.101977" elapsed="0.055934"/>
+</kw>
+<kw name="Response Should Be Positive" owner="UDSLibrary">
+<arg>${response}</arg>
+<status status="PASS" start="2026-04-21T18:23:59.158212" elapsed="0.000261"/>
+</kw>
+<return>
+<value>${response}</value>
+<status status="PASS" start="2026-04-21T18:23:59.158550" elapsed="0.000082"/>
+</return>
+<msg time="2026-04-21T18:23:59.158853" level="INFO">${resp} = (98, '80')</msg>
+<var>${resp}</var>
+<arg>${DID_DISPLAY_BRIGHTNESS}</arg>
+<doc>Reads a Data Identifier via service 0x22</doc>
+<status status="PASS" start="2026-04-21T18:23:59.101719" elapsed="0.057172"/>
+</kw>
+<kw name="Response Should Be Positive" owner="UDSLibrary">
+<arg>${resp}</arg>
+<status status="PASS" start="2026-04-21T18:23:59.159191" elapsed="0.000189"/>
+</kw>
+<kw name="Response Data Should Contain" owner="UDSLibrary">
+<arg>${resp}</arg>
+<arg>80</arg>
+<status status="PASS" start="2026-04-21T18:23:59.159550" elapsed="0.000171"/>
+</kw>
+<doc>Verify display brightness DID returns value in valid range 0-100</doc>
+<tag>display</tag>
+<tag>infotainment</tag>
+<tag>regression</tag>
+<status status="PASS" start="2026-04-21T18:23:59.101110" elapsed="0.058817"/>
+</test>
+<test id="s1-s4-t16" name="TC_IVI_041: Write Display Brightness And Verify" line="144">
+<kw name="Switch To Extended Diagnostic Session" owner="uds_keywords">
+<kw name="Send Uds Request" owner="UDSLibrary">
+<msg time="2026-04-21T18:23:59.216175" level="INFO">${response} = (80, 'extended')</msg>
+<var>${response}</var>
+<arg>${0x10}</arg>
+<arg>sub_function=${0x03}</arg>
+<status status="PASS" start="2026-04-21T18:23:59.160954" elapsed="0.055321"/>
+</kw>
+<kw name="Response Should Be Positive" owner="UDSLibrary">
+<arg>${response}</arg>
+<status status="PASS" start="2026-04-21T18:23:59.216573" elapsed="0.000277"/>
+</kw>
+<return>
+<value>${response}</value>
+<status status="PASS" start="2026-04-21T18:23:59.216929" elapsed="0.000079"/>
+</return>
+<doc>Sends DSC request to switch to extended session (0x10 0x03)</doc>
+<status status="PASS" start="2026-04-21T18:23:59.160746" elapsed="0.056427"/>
+</kw>
+<kw name="Write DID" owner="uds_keywords">
+<kw name="Write Infotainment Did Request" owner="UDSLibrary">
+<msg time="2026-04-21T18:23:59.273570" level="INFO">${response} = (110, 'writeSuccessful')</msg>
+<var>${response}</var>
+<arg>${did}</arg>
+<arg>${value}</arg>
+<doc>Write an infotainment DID via 0x2E service.</doc>
+<status status="PASS" start="2026-04-21T18:23:59.218057" elapsed="0.055598"/>
+</kw>
+<kw name="Response Should Be Positive" owner="UDSLibrary">
+<arg>${response}</arg>
+<status status="PASS" start="2026-04-21T18:23:59.273932" elapsed="0.000244"/>
+</kw>
+<return>
+<value>${response}</value>
+<status status="PASS" start="2026-04-21T18:23:59.274250" elapsed="0.000076"/>
+</return>
+<arg>${DID_DISPLAY_BRIGHTNESS}</arg>
+<arg>60</arg>
+<doc>Writes a Data Identifier via service 0x2E</doc>
+<status status="PASS" start="2026-04-21T18:23:59.217586" elapsed="0.056906"/>
+</kw>
+<kw name="Read DID" owner="uds_keywords">
+<kw name="Send Uds Request" owner="UDSLibrary">
+<msg time="2026-04-21T18:23:59.331568" level="INFO">${response} = (98, '60')</msg>
+<var>${response}</var>
+<arg>${0x22}</arg>
+<arg>data=${did}</arg>
+<status status="PASS" start="2026-04-21T18:23:59.275348" elapsed="0.056321"/>
+</kw>
+<kw name="Response Should Be Positive" owner="UDSLibrary">
+<arg>${response}</arg>
+<status status="PASS" start="2026-04-21T18:23:59.331976" elapsed="0.000289"/>
+</kw>
+<return>
+<value>${response}</value>
+<status status="PASS" start="2026-04-21T18:23:59.332346" elapsed="0.000082"/>
+</return>
+<msg time="2026-04-21T18:23:59.332662" level="INFO">${resp} = (98, '60')</msg>
+<var>${resp}</var>
+<arg>${DID_DISPLAY_BRIGHTNESS}</arg>
+<doc>Reads a Data Identifier via service 0x22</doc>
+<status status="PASS" start="2026-04-21T18:23:59.274911" elapsed="0.057795"/>
+</kw>
+<kw name="Response Data Should Contain" owner="UDSLibrary">
+<arg>${resp}</arg>
+<arg>60</arg>
+<status status="PASS" start="2026-04-21T18:23:59.332983" elapsed="0.000204"/>
+</kw>
+<doc>Write new brightness level and confirm via readback</doc>
+<tag>display</tag>
+<tag>infotainment</tag>
+<tag>regression</tag>
+<status status="PASS" start="2026-04-21T18:23:59.160180" elapsed="0.173189"/>
+</test>
+<test id="s1-s4-t17" name="TC_IVI_050: Read Rear Camera Status In Standby" line="152">
+<kw name="Read DID" owner="uds_keywords">
+<kw name="Send Uds Request" owner="UDSLibrary">
+<msg time="2026-04-21T18:23:59.387410" level="INFO">${response} = (98, 'standby')</msg>
+<var>${response}</var>
+<arg>${0x22}</arg>
+<arg>data=${did}</arg>
+<status status="PASS" start="2026-04-21T18:23:59.334495" elapsed="0.053007"/>
+</kw>
+<kw name="Response Should Be Positive" owner="UDSLibrary">
+<arg>${response}</arg>
+<status status="PASS" start="2026-04-21T18:23:59.387871" elapsed="0.000356"/>
+</kw>
+<return>
+<value>${response}</value>
+<status status="PASS" start="2026-04-21T18:23:59.388332" elapsed="0.000084"/>
+</return>
+<msg time="2026-04-21T18:23:59.388645" level="INFO">${resp} = (98, 'standby')</msg>
+<var>${resp}</var>
+<arg>${DID_CAMERA_STATUS}</arg>
+<doc>Reads a Data Identifier via service 0x22</doc>
+<status status="PASS" start="2026-04-21T18:23:59.334231" elapsed="0.054456"/>
+</kw>
+<kw name="Response Should Be Positive" owner="UDSLibrary">
+<arg>${resp}</arg>
+<status status="PASS" start="2026-04-21T18:23:59.388960" elapsed="0.000186"/>
+</kw>
+<kw name="Response Data Should Contain" owner="UDSLibrary">
+<arg>${resp}</arg>
+<arg>standby</arg>
+<status status="PASS" start="2026-04-21T18:23:59.389313" elapsed="0.000165"/>
+</kw>
+<doc>Verify camera ECU reports standby state when reverse not engaged</doc>
+<tag>camera</tag>
+<tag>infotainment</tag>
+<tag>regression</tag>
+<tag>smoke</tag>
+<status status="PASS" start="2026-04-21T18:23:59.333583" elapsed="0.056080"/>
+</test>
+<kw name="Close ECU Connection" owner="uds_keywords" type="TEARDOWN">
+<kw name="Close Can Channel" owner="UDSLibrary">
+<msg time="2026-04-21T18:23:59.390445" level="INFO">[CAN] Channel closed</msg>
+<status status="PASS" start="2026-04-21T18:23:59.390369" elapsed="0.000111"/>
+</kw>
+<doc>Closes CAN channel</doc>
+<status status="PASS" start="2026-04-21T18:23:59.390187" elapsed="0.000334"/>
+</kw>
+<doc>Infotainment Domain Tests — Audio, Tuner, Bluetooth, WiFi, Projection, Camera
+Validates infotainment ECU parameters via UDS DID read/write (0x22 / 0x2E)
+DID range 0xA000-0xA05F reserved for infotainment domain identifiers</doc>
+<status status="PASS" start="2026-04-21T18:23:57.817260" elapsed="1.573288"/>
+</suite>
+<suite id="s1-s5" name="Lin Body Functions" source="/Users/tejasbuva/uds-ecu-test-suite/tests/05__lin_body_functions.robot">
+<kw name="Open LIN Connection" owner="uds_keywords" type="SETUP">
+<kw name="Open Lin Channel" owner="UDSLibrary">
+<msg time="2026-04-21T18:23:59.393853" level="INFO">[LIN] Channel virtual_lin0 opened at 19200 baud</msg>
+<arg>virtual_lin0</arg>
+<arg>19200</arg>
+<status status="PASS" start="2026-04-21T18:23:59.393674" elapsed="0.000215"/>
+</kw>
+<doc>Opens virtual LIN channel to Body Control Module</doc>
+<status status="PASS" start="2026-04-21T18:23:59.393547" elapsed="0.000386"/>
+</kw>
+<test id="s1-s5-t1" name="TC_LIN_001: Lock Front Left Door" line="14">
+<kw name="Lock Door" owner="uds_keywords">
+<kw name="Send Lin Command" owner="UDSLibrary">
+<msg time="2026-04-21T18:23:59.428968" level="INFO">${response} = ('ACK', 'door_fl:locked')</msg>
+<var>${response}</var>
+<arg>${door}</arg>
+<arg>lock</arg>
+<doc>Simulate sending a LIN command to a body control node.
+node: e.g. 'door_fl', 'seat_driver', 'mirror'
+command: e.g. 'lock', 'unlock', 'set_heat', 'set_massage'
+value: optional parameter (e.g. heat level 0-3)</doc>
+<status status="PASS" start="2026-04-21T18:23:59.394601" elapsed="0.034438"/>
+</kw>
+<kw name="Lin Response Should Be Ack" owner="UDSLibrary">
+<arg>${response}</arg>
+<doc>Assert LIN response is ACK.</doc>
+<status status="PASS" start="2026-04-21T18:23:59.429235" elapsed="0.000211"/>
+</kw>
+<return>
+<value>${response}</value>
+<status status="PASS" start="2026-04-21T18:23:59.429502" elapsed="0.000066"/>
+</return>
+<msg time="2026-04-21T18:23:59.429698" level="INFO">${resp} = ('ACK', 'door_fl:locked')</msg>
+<var>${resp}</var>
+<arg>door_fl</arg>
+<doc>Locks a specific door via LIN — e.g. door_fl, all_doors</doc>
+<status status="PASS" start="2026-04-21T18:23:59.394441" elapsed="0.035279"/>
+</kw>
+<kw name="Lin Response Should Contain" owner="UDSLibrary">
+<arg>${resp}</arg>
+<arg>locked</arg>
+<doc>Assert LIN response data contains expected string.</doc>
+<status status="PASS" start="2026-04-21T18:23:59.429898" elapsed="0.000107"/>
+</kw>
+<doc>Send LIN lock command to front-left door and verify state</doc>
+<tag>door</tag>
+<tag>lin</tag>
+<tag>regression</tag>
+<tag>smoke</tag>
+<status status="PASS" start="2026-04-21T18:23:59.393979" elapsed="0.036156"/>
+</test>
+<test id="s1-s5-t2" name="TC_LIN_002: Unlock Front Right Door" line="20">
+<kw name="Unlock Door" owner="uds_keywords">
+<kw name="Send Lin Command" owner="UDSLibrary">
+<msg time="2026-04-21T18:23:59.466541" level="INFO">${response} = ('ACK', 'door_fr:unlocked')</msg>
+<var>${response}</var>
+<arg>${door}</arg>
+<arg>unlock</arg>
+<doc>Simulate sending a LIN command to a body control node.
+node: e.g. 'door_fl', 'seat_driver', 'mirror'
+command: e.g. 'lock', 'unlock', 'set_heat', 'set_massage'
+value: optional parameter (e.g. heat level 0-3)</doc>
+<status status="PASS" start="2026-04-21T18:23:59.431121" elapsed="0.035531"/>
+</kw>
+<kw name="Lin Response Should Be Ack" owner="UDSLibrary">
+<arg>${response}</arg>
+<doc>Assert LIN response is ACK.</doc>
+<status status="PASS" start="2026-04-21T18:23:59.466943" elapsed="0.000255"/>
+</kw>
+<return>
+<value>${response}</value>
+<status status="PASS" start="2026-04-21T18:23:59.467287" elapsed="0.000078"/>
+</return>
+<msg time="2026-04-21T18:23:59.467596" level="INFO">${resp} = ('ACK', 'door_fr:unlocked')</msg>
+<var>${resp}</var>
+<arg>door_fr</arg>
+<doc>Unlocks a specific door via LIN</doc>
+<status status="PASS" start="2026-04-21T18:23:59.430889" elapsed="0.036744"/>
+</kw>
+<kw name="Lin Response Should Contain" owner="UDSLibrary">
+<arg>${resp}</arg>
+<arg>unlocked</arg>
+<doc>Assert LIN response data contains expected string.</doc>
+<status status="PASS" start="2026-04-21T18:23:59.467903" elapsed="0.000185"/>
+</kw>
+<doc>Send LIN unlock command to front-right door and verify state</doc>
+<tag>door</tag>
+<tag>lin</tag>
+<tag>regression</tag>
+<status status="PASS" start="2026-04-21T18:23:59.430343" elapsed="0.037976"/>
+</test>
+<test id="s1-s5-t3" name="TC_LIN_003: Lock All Doors Simultaneously" line="26">
+<kw name="Lock Door" owner="uds_keywords">
+<kw name="Send Lin Command" owner="UDSLibrary">
+<msg time="2026-04-21T18:23:59.505375" level="INFO">${response} = ('ACK', 'all_doors:locked')</msg>
+<var>${response}</var>
+<arg>${door}</arg>
+<arg>lock</arg>
+<doc>Simulate sending a LIN command to a body control node.
+node: e.g. 'door_fl', 'seat_driver', 'mirror'
+command: e.g. 'lock', 'unlock', 'set_heat', 'set_massage'
+value: optional parameter (e.g. heat level 0-3)</doc>
+<status status="PASS" start="2026-04-21T18:23:59.469896" elapsed="0.035563"/>
+</kw>
+<kw name="Lin Response Should Be Ack" owner="UDSLibrary">
+<arg>${response}</arg>
+<doc>Assert LIN response is ACK.</doc>
+<status status="PASS" start="2026-04-21T18:23:59.505725" elapsed="0.000286"/>
+</kw>
+<return>
+<value>${response}</value>
+<status status="PASS" start="2026-04-21T18:23:59.506106" elapsed="0.000086"/>
+</return>
+<msg time="2026-04-21T18:23:59.506424" level="INFO">${resp} = ('ACK', 'all_doors:locked')</msg>
+<var>${resp}</var>
+<arg>all_doors</arg>
+<doc>Locks a specific door via LIN — e.g. door_fl, all_doors</doc>
+<status status="PASS" start="2026-04-21T18:23:59.469520" elapsed="0.036942"/>
+</kw>
+<kw name="Lin Response Should Contain" owner="UDSLibrary">
+<arg>${resp}</arg>
+<arg>locked</arg>
+<doc>Assert LIN response data contains expected string.</doc>
+<status status="PASS" start="2026-04-21T18:23:59.506750" elapsed="0.000184"/>
+</kw>
+<doc>Send global lock command and verify all doors respond</doc>
+<tag>door</tag>
+<tag>lin</tag>
+<tag>regression</tag>
+<tag>smoke</tag>
+<status status="PASS" start="2026-04-21T18:23:59.468663" elapsed="0.038497"/>
+</test>
+<test id="s1-s5-t4" name="TC_LIN_004: Unlock All Doors And Verify Each Node" line="32">
+<kw name="Unlock Door" owner="uds_keywords">
+<kw name="Send Lin Command" owner="UDSLibrary">
+<msg time="2026-04-21T18:23:59.544010" level="INFO">${response} = ('ACK', 'all_doors:unlocked')</msg>
+<var>${response}</var>
+<arg>${door}</arg>
+<arg>unlock</arg>
+<doc>Simulate sending a LIN command to a body control node.
+node: e.g. 'door_fl', 'seat_driver', 'mirror'
+command: e.g. 'lock', 'unlock', 'set_heat', 'set_massage'
+value: optional parameter (e.g. heat level 0-3)</doc>
+<status status="PASS" start="2026-04-21T18:23:59.508485" elapsed="0.035632"/>
+</kw>
+<kw name="Lin Response Should Be Ack" owner="UDSLibrary">
+<arg>${response}</arg>
+<doc>Assert LIN response is ACK.</doc>
+<status status="PASS" start="2026-04-21T18:23:59.544464" elapsed="0.000326"/>
+</kw>
+<return>
+<value>${response}</value>
+<status status="PASS" start="2026-04-21T18:23:59.544887" elapsed="0.000087"/>
+</return>
+<arg>all_doors</arg>
+<doc>Unlocks a specific door via LIN</doc>
+<status status="PASS" start="2026-04-21T18:23:59.508189" elapsed="0.036971"/>
+</kw>
+<kw name="Read LIN Node Status" owner="uds_keywords">
+<kw name="Read Lin Status" owner="UDSLibrary">
+<msg time="2026-04-21T18:23:59.546299" level="INFO">${response} = ('ACK', 'unlocked')</msg>
+<var>${response}</var>
+<arg>${node}</arg>
+<doc>Read current status of a LIN node.</doc>
+<status status="PASS" start="2026-04-21T18:23:59.546079" elapsed="0.000269"/>
+</kw>
+<kw name="Lin Response Should Be Ack" owner="UDSLibrary">
+<arg>${response}</arg>
+<doc>Assert LIN response is ACK.</doc>
+<status status="PASS" start="2026-04-21T18:23:59.546483" elapsed="0.000150"/>
+</kw>
+<return>
+<value>${response}</value>
+<status status="PASS" start="2026-04-21T18:23:59.546694" elapsed="0.000047"/>
+</return>
+<msg time="2026-04-21T18:23:59.546915" level="INFO">${fl} = ('ACK', 'unlocked')</msg>
+<var>${fl}</var>
+<arg>door_fl</arg>
+<doc>Reads current status of a LIN node</doc>
+<status status="PASS" start="2026-04-21T18:23:59.545645" elapsed="0.001304"/>
+</kw>
+<kw name="Lin Response Should Contain" owner="UDSLibrary">
+<arg>${fl}</arg>
+<arg>unlocked</arg>
+<doc>Assert LIN response data contains expected string.</doc>
+<status status="PASS" start="2026-04-21T18:23:59.547113" elapsed="0.000078"/>
+</kw>
+<kw name="Read LIN Node Status" owner="uds_keywords">
+<kw name="Read Lin Status" owner="UDSLibrary">
+<msg time="2026-04-21T18:23:59.547607" level="INFO">${response} = ('ACK', 'unlocked')</msg>
+<var>${response}</var>
+<arg>${node}</arg>
+<doc>Read current status of a LIN node.</doc>
+<status status="PASS" start="2026-04-21T18:23:59.547481" elapsed="0.000144"/>
+</kw>
+<kw name="Lin Response Should Be Ack" owner="UDSLibrary">
+<arg>${response}</arg>
+<doc>Assert LIN response is ACK.</doc>
+<status status="PASS" start="2026-04-21T18:23:59.547678" elapsed="0.000065"/>
+</kw>
+<return>
+<value>${response}</value>
+<status status="PASS" start="2026-04-21T18:23:59.547770" elapsed="0.000023"/>
+</return>
+<msg time="2026-04-21T18:23:59.547868" level="INFO">${fr} = ('ACK', 'unlocked')</msg>
+<var>${fr}</var>
+<arg>door_fr</arg>
+<doc>Reads current status of a LIN node</doc>
+<status status="PASS" start="2026-04-21T18:23:59.547328" elapsed="0.000555"/>
+</kw>
+<kw name="Lin Response Should Contain" owner="UDSLibrary">
+<arg>${fr}</arg>
+<arg>unlocked</arg>
+<doc>Assert LIN response data contains expected string.</doc>
+<status status="PASS" start="2026-04-21T18:23:59.547964" elapsed="0.000069"/>
+</kw>
+<kw name="Read LIN Node Status" owner="uds_keywords">
+<kw name="Read Lin Status" owner="UDSLibrary">
+<msg time="2026-04-21T18:23:59.548370" level="INFO">${response} = ('ACK', 'unlocked')</msg>
+<var>${response}</var>
+<arg>${node}</arg>
+<doc>Read current status of a LIN node.</doc>
+<status status="PASS" start="2026-04-21T18:23:59.548289" elapsed="0.000097"/>
+</kw>
+<kw name="Lin Response Should Be Ack" owner="UDSLibrary">
+<arg>${response}</arg>
+<doc>Assert LIN response is ACK.</doc>
+<status status="PASS" start="2026-04-21T18:23:59.548446" elapsed="0.000071"/>
+</kw>
+<return>
+<value>${response}</value>
+<status status="PASS" start="2026-04-21T18:23:59.548542" elapsed="0.000018"/>
+</return>
+<msg time="2026-04-21T18:23:59.548630" level="INFO">${rl} = ('ACK', 'unlocked')</msg>
+<var>${rl}</var>
+<arg>door_rl</arg>
+<doc>Reads current status of a LIN node</doc>
+<status status="PASS" start="2026-04-21T18:23:59.548155" elapsed="0.000490"/>
+</kw>
+<kw name="Lin Response Should Contain" owner="UDSLibrary">
+<arg>${rl}</arg>
+<arg>unlocked</arg>
+<doc>Assert LIN response data contains expected string.</doc>
+<status status="PASS" start="2026-04-21T18:23:59.548732" elapsed="0.000088"/>
+</kw>
+<kw name="Read LIN Node Status" owner="uds_keywords">
+<kw name="Read Lin Status" owner="UDSLibrary">
+<msg time="2026-04-21T18:23:59.549180" level="INFO">${response} = ('ACK', 'unlocked')</msg>
+<var>${response}</var>
+<arg>${node}</arg>
+<doc>Read current status of a LIN node.</doc>
+<status status="PASS" start="2026-04-21T18:23:59.549097" elapsed="0.000097"/>
+</kw>
+<kw name="Lin Response Should Be Ack" owner="UDSLibrary">
+<arg>${response}</arg>
+<doc>Assert LIN response is ACK.</doc>
+<status status="PASS" start="2026-04-21T18:23:59.549238" elapsed="0.000055"/>
+</kw>
+<return>
+<value>${response}</value>
+<status status="PASS" start="2026-04-21T18:23:59.549316" elapsed="0.000014"/>
+</return>
+<msg time="2026-04-21T18:23:59.549389" level="INFO">${rr} = ('ACK', 'unlocked')</msg>
+<var>${rr}</var>
+<arg>door_rr</arg>
+<doc>Reads current status of a LIN node</doc>
+<status status="PASS" start="2026-04-21T18:23:59.548953" elapsed="0.000448"/>
+</kw>
+<kw name="Lin Response Should Contain" owner="UDSLibrary">
+<arg>${rr}</arg>
+<arg>unlocked</arg>
+<doc>Assert LIN response data contains expected string.</doc>
+<status status="PASS" start="2026-04-21T18:23:59.549463" elapsed="0.000059"/>
+</kw>
+<doc>Unlock all doors then read back individual node states</doc>
+<tag>door</tag>
+<tag>lin</tag>
+<tag>regression</tag>
+<status status="PASS" start="2026-04-21T18:23:59.507491" elapsed="0.042147"/>
+</test>
+<test id="s1-s5-t5" name="TC_LIN_005: Lock Then Unlock Rear Left Door" line="45">
+<kw name="Lock Door" owner="uds_keywords">
+<kw name="Send Lin Command" owner="UDSLibrary">
+<msg time="2026-04-21T18:23:59.584936" level="INFO">${response} = ('ACK', 'door_rl:locked')</msg>
+<var>${response}</var>
+<arg>${door}</arg>
+<arg>lock</arg>
+<doc>Simulate sending a LIN command to a body control node.
+node: e.g. 'door_fl', 'seat_driver', 'mirror'
+command: e.g. 'lock', 'unlock', 'set_heat', 'set_massage'
+value: optional parameter (e.g. heat level 0-3)</doc>
+<status status="PASS" start="2026-04-21T18:23:59.550292" elapsed="0.034706"/>
+</kw>
+<kw name="Lin Response Should Be Ack" owner="UDSLibrary">
+<arg>${response}</arg>
+<doc>Assert LIN response is ACK.</doc>
+<status status="PASS" start="2026-04-21T18:23:59.585177" elapsed="0.000157"/>
+</kw>
+<return>
+<value>${response}</value>
+<status status="PASS" start="2026-04-21T18:23:59.585392" elapsed="0.000058"/>
+</return>
+<arg>door_rl</arg>
+<doc>Locks a specific door via LIN — e.g. door_fl, all_doors</doc>
+<status status="PASS" start="2026-04-21T18:23:59.550163" elapsed="0.035391"/>
+</kw>
+<kw name="Read LIN Node Status" owner="uds_keywords">
+<kw name="Read Lin Status" owner="UDSLibrary">
+<msg time="2026-04-21T18:23:59.586149" level="INFO">${response} = ('ACK', 'locked')</msg>
+<var>${response}</var>
+<arg>${node}</arg>
+<doc>Read current status of a LIN node.</doc>
+<status status="PASS" start="2026-04-21T18:23:59.586034" elapsed="0.000137"/>
+</kw>
+<kw name="Lin Response Should Be Ack" owner="UDSLibrary">
+<arg>${response}</arg>
+<doc>Assert LIN response is ACK.</doc>
+<status status="PASS" start="2026-04-21T18:23:59.586243" elapsed="0.000089"/>
+</kw>
+<return>
+<value>${response}</value>
+<status status="PASS" start="2026-04-21T18:23:59.586364" elapsed="0.000028"/>
+</return>
+<msg time="2026-04-21T18:23:59.586483" level="INFO">${locked} = ('ACK', 'locked')</msg>
+<var>${locked}</var>
+<arg>door_rl</arg>
+<doc>Reads current status of a LIN node</doc>
+<status status="PASS" start="2026-04-21T18:23:59.585808" elapsed="0.000704"/>
+</kw>
+<kw name="Lin Response Should Contain" owner="UDSLibrary">
+<arg>${locked}</arg>
+<arg>locked</arg>
+<doc>Assert LIN response data contains expected string.</doc>
+<status status="PASS" start="2026-04-21T18:23:59.586638" elapsed="0.000101"/>
+</kw>
+<kw name="Unlock Door" owner="uds_keywords">
+<kw name="Send Lin Command" owner="UDSLibrary">
+<msg time="2026-04-21T18:23:59.622480" level="INFO">${response} = ('ACK', 'door_rl:unlocked')</msg>
+<var>${response}</var>
+<arg>${door}</arg>
+<arg>unlock</arg>
+<doc>Simulate sending a LIN command to a body control node.
+node: e.g. 'door_fl', 'seat_driver', 'mirror'
+command: e.g. 'lock', 'unlock', 'set_heat', 'set_massage'
+value: optional parameter (e.g. heat level 0-3)</doc>
+<status status="PASS" start="2026-04-21T18:23:59.587071" elapsed="0.035510"/>
+</kw>
+<kw name="Lin Response Should Be Ack" owner="UDSLibrary">
+<arg>${response}</arg>
+<doc>Assert LIN response is ACK.</doc>
+<status status="PASS" start="2026-04-21T18:23:59.622806" elapsed="0.000210"/>
+</kw>
+<return>
+<value>${response}</value>
+<status status="PASS" start="2026-04-21T18:23:59.623083" elapsed="0.000065"/>
+</return>
+<arg>door_rl</arg>
+<doc>Unlocks a specific door via LIN</doc>
+<status status="PASS" start="2026-04-21T18:23:59.586890" elapsed="0.036415"/>
+</kw>
+<kw name="Read LIN Node Status" owner="uds_keywords">
+<kw name="Read Lin Status" owner="UDSLibrary">
+<msg time="2026-04-21T18:23:59.624121" level="INFO">${response} = ('ACK', 'unlocked')</msg>
+<var>${response}</var>
+<arg>${node}</arg>
+<doc>Read current status of a LIN node.</doc>
+<status status="PASS" start="2026-04-21T18:23:59.623965" elapsed="0.000182"/>
+</kw>
+<kw name="Lin Response Should Be Ack" owner="UDSLibrary">
+<arg>${response}</arg>
+<doc>Assert LIN response is ACK.</doc>
+<status status="PASS" start="2026-04-21T18:23:59.624225" elapsed="0.000088"/>
+</kw>
+<return>
+<value>${response}</value>
+<status status="PASS" start="2026-04-21T18:23:59.624348" elapsed="0.000029"/>
+</return>
+<msg time="2026-04-21T18:23:59.624489" level="INFO">${unlocked} = ('ACK', 'unlocked')</msg>
+<var>${unlocked}</var>
+<arg>door_rl</arg>
+<doc>Reads current status of a LIN node</doc>
+<status status="PASS" start="2026-04-21T18:23:59.623679" elapsed="0.000830"/>
+</kw>
+<kw name="Lin Response Should Contain" owner="UDSLibrary">
+<arg>${unlocked}</arg>
+<arg>unlocked</arg>
+<doc>Assert LIN response data contains expected string.</doc>
+<status status="PASS" start="2026-04-21T18:23:59.624628" elapsed="0.000086"/>
+</kw>
+<doc>Verify door transitions correctly between locked and unlocked states</doc>
+<tag>door</tag>
+<tag>lin</tag>
+<tag>regression</tag>
+<status status="PASS" start="2026-04-21T18:23:59.549778" elapsed="0.075095"/>
+</test>
+<test id="s1-s5-t6" name="TC_LIN_010: Set Driver Seat Heating To Low" line="57">
+<kw name="Set Seat Heating" owner="uds_keywords">
+<kw name="Set Variable" owner="BuiltIn">
+<msg time="2026-04-21T18:23:59.626058" level="INFO">${node} = seat_heat_driver</msg>
+<var>${node}</var>
+<arg>seat_heat_${seat}</arg>
+<doc>Returns the given values which can then be assigned to a variables.</doc>
+<status status="PASS" start="2026-04-21T18:23:59.625702" elapsed="0.000377"/>
+</kw>
+<kw name="Send Lin Command" owner="UDSLibrary">
+<msg time="2026-04-21T18:23:59.657674" level="INFO">${response} = ('ACK', 'seat_heat_driver:low')</msg>
+<var>${response}</var>
+<arg>${node}</arg>
+<arg>set_level</arg>
+<arg>${level}</arg>
+<doc>Simulate sending a LIN command to a body control node.
+node: e.g. 'door_fl', 'seat_driver', 'mirror'
+command: e.g. 'lock', 'unlock', 'set_heat', 'set_massage'
+value: optional parameter (e.g. heat level 0-3)</doc>
+<status status="PASS" start="2026-04-21T18:23:59.626154" elapsed="0.031593"/>
+</kw>
+<kw name="Lin Response Should Be Ack" owner="UDSLibrary">
+<arg>${response}</arg>
+<doc>Assert LIN response is ACK.</doc>
+<status status="PASS" start="2026-04-21T18:23:59.657984" elapsed="0.000205"/>
+</kw>
+<return>
+<value>${response}</value>
+<status status="PASS" start="2026-04-21T18:23:59.658267" elapsed="0.000069"/>
+</return>
+<msg time="2026-04-21T18:23:59.658534" level="INFO">${resp} = ('ACK', 'seat_heat_driver:low')</msg>
+<var>${resp}</var>
+<arg>driver</arg>
+<arg>1</arg>
+<doc>Sets seat heating level — seat: driver/passenger, level: 0-3</doc>
+<status status="PASS" start="2026-04-21T18:23:59.625509" elapsed="0.033060"/>
+</kw>
+<kw name="Lin Response Should Contain" owner="UDSLibrary">
+<arg>${resp}</arg>
+<arg>low</arg>
+<doc>Assert LIN response data contains expected string.</doc>
+<status status="PASS" start="2026-04-21T18:23:59.658816" elapsed="0.000167"/>
+</kw>
+<doc>Set driver seat heating to level 1 (low) and verify</doc>
+<tag>heating</tag>
+<tag>lin</tag>
+<tag>regression</tag>
+<tag>seat</tag>
+<tag>smoke</tag>
+<status status="PASS" start="2026-04-21T18:23:59.625054" elapsed="0.034133"/>
+</test>
+<test id="s1-s5-t7" name="TC_LIN_011: Set Driver Seat Heating To High" line="63">
+<kw name="Set Seat Heating" owner="uds_keywords">
+<kw name="Set Variable" owner="BuiltIn">
+<msg time="2026-04-21T18:23:59.661156" level="INFO">${node} = seat_heat_driver</msg>
+<var>${node}</var>
+<arg>seat_heat_${seat}</arg>
+<doc>Returns the given values which can then be assigned to a variables.</doc>
+<status status="PASS" start="2026-04-21T18:23:59.660673" elapsed="0.000502"/>
+</kw>
+<kw name="Send Lin Command" owner="UDSLibrary">
+<msg time="2026-04-21T18:23:59.696653" level="INFO">${response} = ('ACK', 'seat_heat_driver:high')</msg>
+<var>${response}</var>
+<arg>${node}</arg>
+<arg>set_level</arg>
+<arg>${level}</arg>
+<doc>Simulate sending a LIN command to a body control node.
+node: e.g. 'door_fl', 'seat_driver', 'mirror'
+command: e.g. 'lock', 'unlock', 'set_heat', 'set_massage'
+value: optional parameter (e.g. heat level 0-3)</doc>
+<status status="PASS" start="2026-04-21T18:23:59.661244" elapsed="0.035494"/>
+</kw>
+<kw name="Lin Response Should Be Ack" owner="UDSLibrary">
+<arg>${response}</arg>
+<doc>Assert LIN response is ACK.</doc>
+<status status="PASS" start="2026-04-21T18:23:59.697018" elapsed="0.000276"/>
+</kw>
+<return>
+<value>${response}</value>
+<status status="PASS" start="2026-04-21T18:23:59.697382" elapsed="0.000078"/>
+</return>
+<msg time="2026-04-21T18:23:59.697677" level="INFO">${resp} = ('ACK', 'seat_heat_driver:high')</msg>
+<var>${resp}</var>
+<arg>driver</arg>
+<arg>3</arg>
+<doc>Sets seat heating level — seat: driver/passenger, level: 0-3</doc>
+<status status="PASS" start="2026-04-21T18:23:59.660315" elapsed="0.037398"/>
+</kw>
+<kw name="Lin Response Should Contain" owner="UDSLibrary">
+<arg>${resp}</arg>
+<arg>high</arg>
+<doc>Assert LIN response data contains expected string.</doc>
+<status status="PASS" start="2026-04-21T18:23:59.697973" elapsed="0.000171"/>
+</kw>
+<doc>Set driver seat heating to level 3 (high) and verify</doc>
+<tag>heating</tag>
+<tag>lin</tag>
+<tag>regression</tag>
+<tag>seat</tag>
+<status status="PASS" start="2026-04-21T18:23:59.659512" elapsed="0.038842"/>
+</test>
+<test id="s1-s5-t8" name="TC_LIN_012: Set Passenger Seat Heating To Medium" line="69">
+<kw name="Set Seat Heating" owner="uds_keywords">
+<kw name="Set Variable" owner="BuiltIn">
+<msg time="2026-04-21T18:23:59.699792" level="INFO">${node} = seat_heat_passenger</msg>
+<var>${node}</var>
+<arg>seat_heat_${seat}</arg>
+<doc>Returns the given values which can then be assigned to a variables.</doc>
+<status status="PASS" start="2026-04-21T18:23:59.699456" elapsed="0.000359"/>
+</kw>
+<kw name="Send Lin Command" owner="UDSLibrary">
+<msg time="2026-04-21T18:23:59.735319" level="INFO">${response} = ('ACK', 'seat_heat_passenger:medium')</msg>
+<var>${response}</var>
+<arg>${node}</arg>
+<arg>set_level</arg>
+<arg>${level}</arg>
+<doc>Simulate sending a LIN command to a body control node.
+node: e.g. 'door_fl', 'seat_driver', 'mirror'
+command: e.g. 'lock', 'unlock', 'set_heat', 'set_massage'
+value: optional parameter (e.g. heat level 0-3)</doc>
+<status status="PASS" start="2026-04-21T18:23:59.699891" elapsed="0.035511"/>
+</kw>
+<kw name="Lin Response Should Be Ack" owner="UDSLibrary">
+<arg>${response}</arg>
+<doc>Assert LIN response is ACK.</doc>
+<status status="PASS" start="2026-04-21T18:23:59.735691" elapsed="0.000250"/>
+</kw>
+<return>
+<value>${response}</value>
+<status status="PASS" start="2026-04-21T18:23:59.736026" elapsed="0.000076"/>
+</return>
+<msg time="2026-04-21T18:23:59.736315" level="INFO">${resp} = ('ACK', 'seat_heat_passenger:medium')</msg>
+<var>${resp}</var>
+<arg>passenger</arg>
+<arg>2</arg>
+<doc>Sets seat heating level — seat: driver/passenger, level: 0-3</doc>
+<status status="PASS" start="2026-04-21T18:23:59.699230" elapsed="0.037125"/>
+</kw>
+<kw name="Lin Response Should Contain" owner="UDSLibrary">
+<arg>${resp}</arg>
+<arg>medium</arg>
+<doc>Assert LIN response data contains expected string.</doc>
+<status status="PASS" start="2026-04-21T18:23:59.736616" elapsed="0.000173"/>
+</kw>
+<doc>Set passenger seat heating to level 2 (medium) and verify</doc>
+<tag>heating</tag>
+<tag>lin</tag>
+<tag>regression</tag>
+<tag>seat</tag>
+<status status="PASS" start="2026-04-21T18:23:59.698677" elapsed="0.038289"/>
+</test>
+<test id="s1-s5-t9" name="TC_LIN_013: Turn Off Driver Seat Heating" line="75">
+<kw name="Set Seat Heating" owner="uds_keywords">
+<kw name="Set Variable" owner="BuiltIn">
+<msg time="2026-04-21T18:23:59.738438" level="INFO">${node} = seat_heat_driver</msg>
+<var>${node}</var>
+<arg>seat_heat_${seat}</arg>
+<doc>Returns the given values which can then be assigned to a variables.</doc>
+<status status="PASS" start="2026-04-21T18:23:59.738078" elapsed="0.000385"/>
+</kw>
+<kw name="Send Lin Command" owner="UDSLibrary">
+<msg time="2026-04-21T18:23:59.774082" level="INFO">${response} = ('ACK', 'seat_heat_driver:high')</msg>
+<var>${response}</var>
+<arg>${node}</arg>
+<arg>set_level</arg>
+<arg>${level}</arg>
+<doc>Simulate sending a LIN command to a body control node.
+node: e.g. 'door_fl', 'seat_driver', 'mirror'
+command: e.g. 'lock', 'unlock', 'set_heat', 'set_massage'
+value: optional parameter (e.g. heat level 0-3)</doc>
+<status status="PASS" start="2026-04-21T18:23:59.738557" elapsed="0.035626"/>
+</kw>
+<kw name="Lin Response Should Be Ack" owner="UDSLibrary">
+<arg>${response}</arg>
+<doc>Assert LIN response is ACK.</doc>
+<status status="PASS" start="2026-04-21T18:23:59.774509" elapsed="0.000291"/>
+</kw>
+<return>
+<value>${response}</value>
+<status status="PASS" start="2026-04-21T18:23:59.774887" elapsed="0.000083"/>
+</return>
+<arg>driver</arg>
+<arg>3</arg>
+<doc>Sets seat heating level — seat: driver/passenger, level: 0-3</doc>
+<status status="PASS" start="2026-04-21T18:23:59.737784" elapsed="0.037355"/>
+</kw>
+<kw name="Set Seat Heating" owner="uds_keywords">
+<kw name="Set Variable" owner="BuiltIn">
+<msg time="2026-04-21T18:23:59.776229" level="INFO">${node} = seat_heat_driver</msg>
+<var>${node}</var>
+<arg>seat_heat_${seat}</arg>
+<doc>Returns the given values which can then be assigned to a variables.</doc>
+<status status="PASS" start="2026-04-21T18:23:59.775781" elapsed="0.000480"/>
+</kw>
+<kw name="Send Lin Command" owner="UDSLibrary">
+<msg time="2026-04-21T18:23:59.811870" level="INFO">${response} = ('ACK', 'seat_heat_driver:off')</msg>
+<var>${response}</var>
+<arg>${node}</arg>
+<arg>set_level</arg>
+<arg>${level}</arg>
+<doc>Simulate sending a LIN command to a body control node.
+node: e.g. 'door_fl', 'seat_driver', 'mirror'
+command: e.g. 'lock', 'unlock', 'set_heat', 'set_massage'
+value: optional parameter (e.g. heat level 0-3)</doc>
+<status status="PASS" start="2026-04-21T18:23:59.776370" elapsed="0.035592"/>
+</kw>
+<kw name="Lin Response Should Be Ack" owner="UDSLibrary">
+<arg>${response}</arg>
+<doc>Assert LIN response is ACK.</doc>
+<status status="PASS" start="2026-04-21T18:23:59.812275" elapsed="0.000283"/>
+</kw>
+<return>
+<value>${response}</value>
+<status status="PASS" start="2026-04-21T18:23:59.812645" elapsed="0.000085"/>
+</return>
+<msg time="2026-04-21T18:23:59.812943" level="INFO">${resp} = ('ACK', 'seat_heat_driver:off')</msg>
+<var>${resp}</var>
+<arg>driver</arg>
+<arg>0</arg>
+<doc>Sets seat heating level — seat: driver/passenger, level: 0-3</doc>
+<status status="PASS" start="2026-04-21T18:23:59.775481" elapsed="0.037488"/>
+</kw>
+<kw name="Lin Response Should Contain" owner="UDSLibrary">
+<arg>${resp}</arg>
+<arg>off</arg>
+<doc>Assert LIN response data contains expected string.</doc>
+<status status="PASS" start="2026-04-21T18:23:59.813202" elapsed="0.000151"/>
+</kw>
+<doc>Set driver seat heating to level 0 (off) and verify deactivation</doc>
+<tag>heating</tag>
+<tag>lin</tag>
+<tag>regression</tag>
+<tag>seat</tag>
+<status status="PASS" start="2026-04-21T18:23:59.737173" elapsed="0.076379"/>
+</test>
+<test id="s1-s5-t10" name="TC_LIN_014: Verify Seat Heating Level Persists After Read" line="82">
+<kw name="Set Seat Heating" owner="uds_keywords">
+<kw name="Set Variable" owner="BuiltIn">
+<msg time="2026-04-21T18:23:59.815048" level="INFO">${node} = seat_heat_passenger</msg>
+<var>${node}</var>
+<arg>seat_heat_${seat}</arg>
+<doc>Returns the given values which can then be assigned to a variables.</doc>
+<status status="PASS" start="2026-04-21T18:23:59.814704" elapsed="0.000371"/>
+</kw>
+<kw name="Send Lin Command" owner="UDSLibrary">
+<msg time="2026-04-21T18:23:59.850521" level="INFO">${response} = ('ACK', 'seat_heat_passenger:medium')</msg>
+<var>${response}</var>
+<arg>${node}</arg>
+<arg>set_level</arg>
+<arg>${level}</arg>
+<doc>Simulate sending a LIN command to a body control node.
+node: e.g. 'door_fl', 'seat_driver', 'mirror'
+command: e.g. 'lock', 'unlock', 'set_heat', 'set_massage'
+value: optional parameter (e.g. heat level 0-3)</doc>
+<status status="PASS" start="2026-04-21T18:23:59.815154" elapsed="0.035443"/>
+</kw>
+<kw name="Lin Response Should Be Ack" owner="UDSLibrary">
+<arg>${response}</arg>
+<doc>Assert LIN response is ACK.</doc>
+<status status="PASS" start="2026-04-21T18:23:59.850832" elapsed="0.000208"/>
+</kw>
+<return>
+<value>${response}</value>
+<status status="PASS" start="2026-04-21T18:23:59.851125" elapsed="0.000088"/>
+</return>
+<arg>passenger</arg>
+<arg>2</arg>
+<doc>Sets seat heating level — seat: driver/passenger, level: 0-3</doc>
+<status status="PASS" start="2026-04-21T18:23:59.814420" elapsed="0.036970"/>
+</kw>
+<kw name="Read LIN Node Status" owner="uds_keywords">
+<kw name="Read Lin Status" owner="UDSLibrary">
+<msg time="2026-04-21T18:23:59.852407" level="INFO">${response} = ('ACK', '2')</msg>
+<var>${response}</var>
+<arg>${node}</arg>
+<doc>Read current status of a LIN node.</doc>
+<status status="PASS" start="2026-04-21T18:23:59.852183" elapsed="0.000263"/>
+</kw>
+<kw name="Lin Response Should Be Ack" owner="UDSLibrary">
+<arg>${response}</arg>
+<doc>Assert LIN response is ACK.</doc>
+<status status="PASS" start="2026-04-21T18:23:59.852569" elapsed="0.000162"/>
+</kw>
+<return>
+<value>${response}</value>
+<status status="PASS" start="2026-04-21T18:23:59.852764" elapsed="0.000029"/>
+</return>
+<msg time="2026-04-21T18:23:59.852887" level="INFO">${resp} = ('ACK', '2')</msg>
+<var>${resp}</var>
+<arg>seat_heat_passenger</arg>
+<doc>Reads current status of a LIN node</doc>
+<status status="PASS" start="2026-04-21T18:23:59.851798" elapsed="0.001108"/>
+</kw>
+<kw name="Lin Response Should Contain" owner="UDSLibrary">
+<arg>${resp}</arg>
+<arg>2</arg>
+<doc>Assert LIN response data contains expected string.</doc>
+<status status="PASS" start="2026-04-21T18:23:59.853023" elapsed="0.000084"/>
+</kw>
+<doc>Write heating level and confirm via node status readback</doc>
+<tag>heating</tag>
+<tag>lin</tag>
+<tag>regression</tag>
+<tag>seat</tag>
+<status status="PASS" start="2026-04-21T18:23:59.813793" elapsed="0.039431"/>
+</test>
+<test id="s1-s5-t11" name="TC_LIN_020: Activate Driver Seat Wave Massage" line="91">
+<kw name="Set Seat Massage" owner="uds_keywords">
+<kw name="Set Variable" owner="BuiltIn">
+<msg time="2026-04-21T18:23:59.854500" level="INFO">${node} = seat_massage_driver</msg>
+<var>${node}</var>
+<arg>seat_massage_${seat}</arg>
+<doc>Returns the given values which can then be assigned to a variables.</doc>
+<status status="PASS" start="2026-04-21T18:23:59.854120" elapsed="0.000403"/>
+</kw>
+<kw name="Send Lin Command" owner="UDSLibrary">
+<msg time="2026-04-21T18:23:59.889980" level="INFO">${response} = ('ACK', 'seat_massage_driver:wave')</msg>
+<var>${response}</var>
+<arg>${node}</arg>
+<arg>set_mode</arg>
+<arg>${mode}</arg>
+<doc>Simulate sending a LIN command to a body control node.
+node: e.g. 'door_fl', 'seat_driver', 'mirror'
+command: e.g. 'lock', 'unlock', 'set_heat', 'set_massage'
+value: optional parameter (e.g. heat level 0-3)</doc>
+<status status="PASS" start="2026-04-21T18:23:59.854599" elapsed="0.035454"/>
+</kw>
+<kw name="Lin Response Should Be Ack" owner="UDSLibrary">
+<arg>${response}</arg>
+<doc>Assert LIN response is ACK.</doc>
+<status status="PASS" start="2026-04-21T18:23:59.890309" elapsed="0.000215"/>
+</kw>
+<return>
+<value>${response}</value>
+<status status="PASS" start="2026-04-21T18:23:59.890605" elapsed="0.000087"/>
+</return>
+<msg time="2026-04-21T18:23:59.890876" level="INFO">${resp} = ('ACK', 'seat_massage_driver:wave')</msg>
+<var>${resp}</var>
+<arg>driver</arg>
+<arg>1</arg>
+<doc>Sets seat massage mode — seat: driver/passenger, mode: 0-3</doc>
+<status status="PASS" start="2026-04-21T18:23:59.853887" elapsed="0.037008"/>
+</kw>
+<kw name="Lin Response Should Contain" owner="UDSLibrary">
+<arg>${resp}</arg>
+<arg>wave</arg>
+<doc>Assert LIN response data contains expected string.</doc>
+<status status="PASS" start="2026-04-21T18:23:59.891065" elapsed="0.000091"/>
+</kw>
+<doc>Set driver seat massage to mode 1 (wave) and verify</doc>
+<tag>lin</tag>
+<tag>massage</tag>
+<tag>regression</tag>
+<tag>seat</tag>
+<tag>smoke</tag>
+<status status="PASS" start="2026-04-21T18:23:59.853413" elapsed="0.037880"/>
+</test>
+<test id="s1-s5-t12" name="TC_LIN_021: Activate Driver Seat Pulse Massage" line="97">
+<kw name="Set Seat Massage" owner="uds_keywords">
+<kw name="Set Variable" owner="BuiltIn">
+<msg time="2026-04-21T18:23:59.892551" level="INFO">${node} = seat_massage_driver</msg>
+<var>${node}</var>
+<arg>seat_massage_${seat}</arg>
+<doc>Returns the given values which can then be assigned to a variables.</doc>
+<status status="PASS" start="2026-04-21T18:23:59.892239" elapsed="0.000340"/>
+</kw>
+<kw name="Send Lin Command" owner="UDSLibrary">
+<msg time="2026-04-21T18:23:59.928088" level="INFO">${response} = ('ACK', 'seat_massage_driver:pulse')</msg>
+<var>${response}</var>
+<arg>${node}</arg>
+<arg>set_mode</arg>
+<arg>${mode}</arg>
+<doc>Simulate sending a LIN command to a body control node.
+node: e.g. 'door_fl', 'seat_driver', 'mirror'
+command: e.g. 'lock', 'unlock', 'set_heat', 'set_massage'
+value: optional parameter (e.g. heat level 0-3)</doc>
+<status status="PASS" start="2026-04-21T18:23:59.892668" elapsed="0.035497"/>
+</kw>
+<kw name="Lin Response Should Be Ack" owner="UDSLibrary">
+<arg>${response}</arg>
+<doc>Assert LIN response is ACK.</doc>
+<status status="PASS" start="2026-04-21T18:23:59.928433" elapsed="0.000224"/>
+</kw>
+<return>
+<value>${response}</value>
+<status status="PASS" start="2026-04-21T18:23:59.928796" elapsed="0.000083"/>
+</return>
+<msg time="2026-04-21T18:23:59.929090" level="INFO">${resp} = ('ACK', 'seat_massage_driver:pulse')</msg>
+<var>${resp}</var>
+<arg>driver</arg>
+<arg>2</arg>
+<doc>Sets seat massage mode — seat: driver/passenger, mode: 0-3</doc>
+<status status="PASS" start="2026-04-21T18:23:59.892025" elapsed="0.037106"/>
+</kw>
+<kw name="Lin Response Should Contain" owner="UDSLibrary">
+<arg>${resp}</arg>
+<arg>pulse</arg>
+<doc>Assert LIN response data contains expected string.</doc>
+<status status="PASS" start="2026-04-21T18:23:59.929374" elapsed="0.000094"/>
+</kw>
+<doc>Set driver seat massage to mode 2 (pulse) and verify</doc>
+<tag>lin</tag>
+<tag>massage</tag>
+<tag>regression</tag>
+<tag>seat</tag>
+<status status="PASS" start="2026-04-21T18:23:59.891498" elapsed="0.038106"/>
+</test>
+<test id="s1-s5-t13" name="TC_LIN_022: Activate Driver Seat Lumbar Massage" line="103">
+<kw name="Set Seat Massage" owner="uds_keywords">
+<kw name="Set Variable" owner="BuiltIn">
+<msg time="2026-04-21T18:23:59.930853" level="INFO">${node} = seat_massage_driver</msg>
+<var>${node}</var>
+<arg>seat_massage_${seat}</arg>
+<doc>Returns the given values which can then be assigned to a variables.</doc>
+<status status="PASS" start="2026-04-21T18:23:59.930541" elapsed="0.000336"/>
+</kw>
+<kw name="Send Lin Command" owner="UDSLibrary">
+<msg time="2026-04-21T18:23:59.966341" level="INFO">${response} = ('ACK', 'seat_massage_driver:lumbar')</msg>
+<var>${response}</var>
+<arg>${node}</arg>
+<arg>set_mode</arg>
+<arg>${mode}</arg>
+<doc>Simulate sending a LIN command to a body control node.
+node: e.g. 'door_fl', 'seat_driver', 'mirror'
+command: e.g. 'lock', 'unlock', 'set_heat', 'set_massage'
+value: optional parameter (e.g. heat level 0-3)</doc>
+<status status="PASS" start="2026-04-21T18:23:59.930961" elapsed="0.035458"/>
+</kw>
+<kw name="Lin Response Should Be Ack" owner="UDSLibrary">
+<arg>${response}</arg>
+<doc>Assert LIN response is ACK.</doc>
+<status status="PASS" start="2026-04-21T18:23:59.966664" elapsed="0.000215"/>
+</kw>
+<return>
+<value>${response}</value>
+<status status="PASS" start="2026-04-21T18:23:59.966963" elapsed="0.000079"/>
+</return>
+<msg time="2026-04-21T18:23:59.967278" level="INFO">${resp} = ('ACK', 'seat_massage_driver:lumbar')</msg>
+<var>${resp}</var>
+<arg>driver</arg>
+<arg>3</arg>
+<doc>Sets seat massage mode — seat: driver/passenger, mode: 0-3</doc>
+<status status="PASS" start="2026-04-21T18:23:59.930322" elapsed="0.036993"/>
+</kw>
+<kw name="Lin Response Should Contain" owner="UDSLibrary">
+<arg>${resp}</arg>
+<arg>lumbar</arg>
+<doc>Assert LIN response data contains expected string.</doc>
+<status status="PASS" start="2026-04-21T18:23:59.967582" elapsed="0.000175"/>
+</kw>
+<doc>Set driver seat massage to mode 3 (lumbar support) and verify</doc>
+<tag>lin</tag>
+<tag>massage</tag>
+<tag>regression</tag>
+<tag>seat</tag>
+<status status="PASS" start="2026-04-21T18:23:59.929785" elapsed="0.038201"/>
+</test>
+<test id="s1-s5-t14" name="TC_LIN_023: Activate Passenger Seat Wave Massage" line="109">
+<kw name="Set Seat Massage" owner="uds_keywords">
+<kw name="Set Variable" owner="BuiltIn">
+<msg time="2026-04-21T18:23:59.969955" level="INFO">${node} = seat_massage_passenger</msg>
+<var>${node}</var>
+<arg>seat_massage_${seat}</arg>
+<doc>Returns the given values which can then be assigned to a variables.</doc>
+<status status="PASS" start="2026-04-21T18:23:59.969607" elapsed="0.000376"/>
+</kw>
+<kw name="Send Lin Command" owner="UDSLibrary">
+<msg time="2026-04-21T18:24:00.005486" level="INFO">${response} = ('ACK', 'seat_massage_passenger:wave')</msg>
+<var>${response}</var>
+<arg>${node}</arg>
+<arg>set_mode</arg>
+<arg>${mode}</arg>
+<doc>Simulate sending a LIN command to a body control node.
+node: e.g. 'door_fl', 'seat_driver', 'mirror'
+command: e.g. 'lock', 'unlock', 'set_heat', 'set_massage'
+value: optional parameter (e.g. heat level 0-3)</doc>
+<status status="PASS" start="2026-04-21T18:23:59.970070" elapsed="0.035530"/>
+</kw>
+<kw name="Lin Response Should Be Ack" owner="UDSLibrary">
+<arg>${response}</arg>
+<doc>Assert LIN response is ACK.</doc>
+<status status="PASS" start="2026-04-21T18:24:00.005912" elapsed="0.000313"/>
+</kw>
+<return>
+<value>${response}</value>
+<status status="PASS" start="2026-04-21T18:24:00.006320" elapsed="0.000082"/>
+</return>
+<msg time="2026-04-21T18:24:00.006630" level="INFO">${resp} = ('ACK', 'seat_massage_passenger:wave')</msg>
+<var>${resp}</var>
+<arg>passenger</arg>
+<arg>1</arg>
+<doc>Sets seat massage mode — seat: driver/passenger, mode: 0-3</doc>
+<status status="PASS" start="2026-04-21T18:23:59.969233" elapsed="0.037440"/>
+</kw>
+<kw name="Lin Response Should Contain" owner="UDSLibrary">
+<arg>${resp}</arg>
+<arg>wave</arg>
+<doc>Assert LIN response data contains expected string.</doc>
+<status status="PASS" start="2026-04-21T18:24:00.006963" elapsed="0.000181"/>
+</kw>
+<doc>Set passenger seat massage to mode 1 (wave) and verify</doc>
+<tag>lin</tag>
+<tag>massage</tag>
+<tag>regression</tag>
+<tag>seat</tag>
+<status status="PASS" start="2026-04-21T18:23:59.968330" elapsed="0.039050"/>
+</test>
+<test id="s1-s5-t15" name="TC_LIN_024: Deactivate Seat Massage And Verify Off State" line="115">
+<kw name="Set Seat Massage" owner="uds_keywords">
+<kw name="Set Variable" owner="BuiltIn">
+<msg time="2026-04-21T18:24:00.008937" level="INFO">${node} = seat_massage_driver</msg>
+<var>${node}</var>
+<arg>seat_massage_${seat}</arg>
+<doc>Returns the given values which can then be assigned to a variables.</doc>
+<status status="PASS" start="2026-04-21T18:24:00.008583" elapsed="0.000381"/>
+</kw>
+<kw name="Send Lin Command" owner="UDSLibrary">
+<msg time="2026-04-21T18:24:00.044524" level="INFO">${response} = ('ACK', 'seat_massage_driver:pulse')</msg>
+<var>${response}</var>
+<arg>${node}</arg>
+<arg>set_mode</arg>
+<arg>${mode}</arg>
+<doc>Simulate sending a LIN command to a body control node.
+node: e.g. 'door_fl', 'seat_driver', 'mirror'
+command: e.g. 'lock', 'unlock', 'set_heat', 'set_massage'
+value: optional parameter (e.g. heat level 0-3)</doc>
+<status status="PASS" start="2026-04-21T18:24:00.009056" elapsed="0.035569"/>
+</kw>
+<kw name="Lin Response Should Be Ack" owner="UDSLibrary">
+<arg>${response}</arg>
+<doc>Assert LIN response is ACK.</doc>
+<status status="PASS" start="2026-04-21T18:24:00.044938" elapsed="0.000271"/>
+</kw>
+<return>
+<value>${response}</value>
+<status status="PASS" start="2026-04-21T18:24:00.045295" elapsed="0.000080"/>
+</return>
+<arg>driver</arg>
+<arg>2</arg>
+<doc>Sets seat massage mode — seat: driver/passenger, mode: 0-3</doc>
+<status status="PASS" start="2026-04-21T18:24:00.008311" elapsed="0.037249"/>
+</kw>
+<kw name="Set Seat Massage" owner="uds_keywords">
+<kw name="Set Variable" owner="BuiltIn">
+<msg time="2026-04-21T18:24:00.046591" level="INFO">${node} = seat_massage_driver</msg>
+<var>${node}</var>
+<arg>seat_massage_${seat}</arg>
+<doc>Returns the given values which can then be assigned to a variables.</doc>
+<status status="PASS" start="2026-04-21T18:24:00.046248" elapsed="0.000369"/>
+</kw>
+<kw name="Send Lin Command" owner="UDSLibrary">
+<msg time="2026-04-21T18:24:00.082208" level="INFO">${response} = ('ACK', 'seat_massage_driver:off')</msg>
+<var>${response}</var>
+<arg>${node}</arg>
+<arg>set_mode</arg>
+<arg>${mode}</arg>
+<doc>Simulate sending a LIN command to a body control node.
+node: e.g. 'door_fl', 'seat_driver', 'mirror'
+command: e.g. 'lock', 'unlock', 'set_heat', 'set_massage'
+value: optional parameter (e.g. heat level 0-3)</doc>
+<status status="PASS" start="2026-04-21T18:24:00.046730" elapsed="0.035568"/>
+</kw>
+<kw name="Lin Response Should Be Ack" owner="UDSLibrary">
+<arg>${response}</arg>
+<doc>Assert LIN response is ACK.</doc>
+<status status="PASS" start="2026-04-21T18:24:00.082626" elapsed="0.000287"/>
+</kw>
+<return>
+<value>${response}</value>
+<status status="PASS" start="2026-04-21T18:24:00.082992" elapsed="0.000076"/>
+</return>
+<msg time="2026-04-21T18:24:00.083286" level="INFO">${resp} = ('ACK', 'seat_massage_driver:off')</msg>
+<var>${resp}</var>
+<arg>driver</arg>
+<arg>0</arg>
+<doc>Sets seat massage mode — seat: driver/passenger, mode: 0-3</doc>
+<status status="PASS" start="2026-04-21T18:24:00.045950" elapsed="0.037373"/>
+</kw>
+<kw name="Lin Response Should Contain" owner="UDSLibrary">
+<arg>${resp}</arg>
+<arg>off</arg>
+<doc>Assert LIN response data contains expected string.</doc>
+<status status="PASS" start="2026-04-21T18:24:00.083671" elapsed="0.000194"/>
+</kw>
+<doc>Turn off massage mode and confirm ECU reports off state</doc>
+<tag>lin</tag>
+<tag>massage</tag>
+<tag>regression</tag>
+<tag>seat</tag>
+<status status="PASS" start="2026-04-21T18:24:00.007656" elapsed="0.076438"/>
+</test>
+<test id="s1-s5-t16" name="TC_LIN_030: Fold Side Mirrors" line="124">
+<kw name="Fold Mirrors" owner="uds_keywords">
+<kw name="Send Lin Command" owner="UDSLibrary">
+<msg time="2026-04-21T18:24:00.120829" level="INFO">${response} = ('ACK', 'mirror:folded')</msg>
+<var>${response}</var>
+<arg>mirror_fold</arg>
+<arg>fold</arg>
+<doc>Simulate sending a LIN command to a body control node.
+node: e.g. 'door_fl', 'seat_driver', 'mirror'
+command: e.g. 'lock', 'unlock', 'set_heat', 'set_massage'
+value: optional parameter (e.g. heat level 0-3)</doc>
+<status status="PASS" start="2026-04-21T18:24:00.085370" elapsed="0.035564"/>
+</kw>
+<kw name="Lin Response Should Be Ack" owner="UDSLibrary">
+<arg>${response}</arg>
+<doc>Assert LIN response is ACK.</doc>
+<status status="PASS" start="2026-04-21T18:24:00.121276" elapsed="0.000307"/>
+</kw>
+<return>
+<value>${response}</value>
+<status status="PASS" start="2026-04-21T18:24:00.121672" elapsed="0.000094"/>
+</return>
+<msg time="2026-04-21T18:24:00.122011" level="INFO">${resp} = ('ACK', 'mirror:folded')</msg>
+<var>${resp}</var>
+<doc>Sends LIN command to fold side mirrors</doc>
+<status status="PASS" start="2026-04-21T18:24:00.085125" elapsed="0.036930"/>
+</kw>
+<kw name="Lin Response Should Contain" owner="UDSLibrary">
+<arg>${resp}</arg>
+<arg>folded</arg>
+<doc>Assert LIN response data contains expected string.</doc>
+<status status="PASS" start="2026-04-21T18:24:00.122292" elapsed="0.000099"/>
+</kw>
+<doc>Send LIN fold command to mirror node and verify folded state</doc>
+<tag>lin</tag>
+<tag>mirror</tag>
+<tag>regression</tag>
+<tag>smoke</tag>
+<status status="PASS" start="2026-04-21T18:24:00.084450" elapsed="0.038078"/>
+</test>
+<test id="s1-s5-t17" name="TC_LIN_031: Unfold Side Mirrors" line="130">
+<kw name="Fold Mirrors" owner="uds_keywords">
+<kw name="Send Lin Command" owner="UDSLibrary">
+<msg time="2026-04-21T18:24:00.158791" level="INFO">${response} = ('ACK', 'mirror:folded')</msg>
+<var>${response}</var>
+<arg>mirror_fold</arg>
+<arg>fold</arg>
+<doc>Simulate sending a LIN command to a body control node.
+node: e.g. 'door_fl', 'seat_driver', 'mirror'
+command: e.g. 'lock', 'unlock', 'set_heat', 'set_massage'
+value: optional parameter (e.g. heat level 0-3)</doc>
+<status status="PASS" start="2026-04-21T18:24:00.123427" elapsed="0.035451"/>
+</kw>
+<kw name="Lin Response Should Be Ack" owner="UDSLibrary">
+<arg>${response}</arg>
+<doc>Assert LIN response is ACK.</doc>
+<status status="PASS" start="2026-04-21T18:24:00.159167" elapsed="0.000240"/>
+</kw>
+<return>
+<value>${response}</value>
+<status status="PASS" start="2026-04-21T18:24:00.159500" elapsed="0.000092"/>
+</return>
+<doc>Sends LIN command to fold side mirrors</doc>
+<status status="PASS" start="2026-04-21T18:24:00.123210" elapsed="0.036570"/>
+</kw>
+<kw name="Unfold Mirrors" owner="uds_keywords">
+<kw name="Send Lin Command" owner="UDSLibrary">
+<msg time="2026-04-21T18:24:00.195787" level="INFO">${response} = ('ACK', 'mirror:unfolded')</msg>
+<var>${response}</var>
+<arg>mirror_fold</arg>
+<arg>unfold</arg>
+<doc>Simulate sending a LIN command to a body control node.
+node: e.g. 'door_fl', 'seat_driver', 'mirror'
+command: e.g. 'lock', 'unlock', 'set_heat', 'set_massage'
+value: optional parameter (e.g. heat level 0-3)</doc>
+<status status="PASS" start="2026-04-21T18:24:00.160319" elapsed="0.035569"/>
+</kw>
+<kw name="Lin Response Should Be Ack" owner="UDSLibrary">
+<arg>${response}</arg>
+<doc>Assert LIN response is ACK.</doc>
+<status status="PASS" start="2026-04-21T18:24:00.196210" elapsed="0.000291"/>
+</kw>
+<return>
+<value>${response}</value>
+<status status="PASS" start="2026-04-21T18:24:00.196592" elapsed="0.000082"/>
+</return>
+<msg time="2026-04-21T18:24:00.196906" level="INFO">${resp} = ('ACK', 'mirror:unfolded')</msg>
+<var>${resp}</var>
+<doc>Sends LIN command to unfold side mirrors</doc>
+<status status="PASS" start="2026-04-21T18:24:00.160107" elapsed="0.036839"/>
+</kw>
+<kw name="Lin Response Should Contain" owner="UDSLibrary">
+<arg>${resp}</arg>
+<arg>unfolded</arg>
+<doc>Assert LIN response data contains expected string.</doc>
+<status status="PASS" start="2026-04-21T18:24:00.197219" elapsed="0.000189"/>
+</kw>
+<doc>Send LIN unfold command and verify mirrors return to deployed position</doc>
+<tag>lin</tag>
+<tag>mirror</tag>
+<tag>regression</tag>
+<status status="PASS" start="2026-04-21T18:24:00.122714" elapsed="0.074876"/>
+</test>
+<test id="s1-s5-t18" name="TC_LIN_032: Verify Mirror State Transitions Correctly" line="137">
+<kw name="Fold Mirrors" owner="uds_keywords">
+<kw name="Send Lin Command" owner="UDSLibrary">
+<msg time="2026-04-21T18:24:00.234312" level="INFO">${response} = ('ACK', 'mirror:folded')</msg>
+<var>${response}</var>
+<arg>mirror_fold</arg>
+<arg>fold</arg>
+<doc>Simulate sending a LIN command to a body control node.
+node: e.g. 'door_fl', 'seat_driver', 'mirror'
+command: e.g. 'lock', 'unlock', 'set_heat', 'set_massage'
+value: optional parameter (e.g. heat level 0-3)</doc>
+<status status="PASS" start="2026-04-21T18:24:00.198957" elapsed="0.035429"/>
+</kw>
+<kw name="Lin Response Should Be Ack" owner="UDSLibrary">
+<arg>${response}</arg>
+<doc>Assert LIN response is ACK.</doc>
+<status status="PASS" start="2026-04-21T18:24:00.234621" elapsed="0.000209"/>
+</kw>
+<return>
+<value>${response}</value>
+<status status="PASS" start="2026-04-21T18:24:00.234905" elapsed="0.000074"/>
+</return>
+<msg time="2026-04-21T18:24:00.235179" level="INFO">${r1} = ('ACK', 'mirror:folded')</msg>
+<var>${r1}</var>
+<doc>Sends LIN command to fold side mirrors</doc>
+<status status="PASS" start="2026-04-21T18:24:00.198594" elapsed="0.036620"/>
+</kw>
+<kw name="Lin Response Should Contain" owner="UDSLibrary">
+<arg>${r1}</arg>
+<arg>folded</arg>
+<doc>Assert LIN response data contains expected string.</doc>
+<status status="PASS" start="2026-04-21T18:24:00.235424" elapsed="0.000092"/>
+</kw>
+<kw name="Unfold Mirrors" owner="uds_keywords">
+<kw name="Send Lin Command" owner="UDSLibrary">
+<msg time="2026-04-21T18:24:00.271299" level="INFO">${response} = ('ACK', 'mirror:unfolded')</msg>
+<var>${response}</var>
+<arg>mirror_fold</arg>
+<arg>unfold</arg>
+<doc>Simulate sending a LIN command to a body control node.
+node: e.g. 'door_fl', 'seat_driver', 'mirror'
+command: e.g. 'lock', 'unlock', 'set_heat', 'set_massage'
+value: optional parameter (e.g. heat level 0-3)</doc>
+<status status="PASS" start="2026-04-21T18:24:00.235913" elapsed="0.035475"/>
+</kw>
+<kw name="Lin Response Should Be Ack" owner="UDSLibrary">
+<arg>${response}</arg>
+<doc>Assert LIN response is ACK.</doc>
+<status status="PASS" start="2026-04-21T18:24:00.271666" elapsed="0.000264"/>
+</kw>
+<return>
+<value>${response}</value>
+<status status="PASS" start="2026-04-21T18:24:00.272017" elapsed="0.000078"/>
+</return>
+<msg time="2026-04-21T18:24:00.272312" level="INFO">${r2} = ('ACK', 'mirror:unfolded')</msg>
+<var>${r2}</var>
+<doc>Sends LIN command to unfold side mirrors</doc>
+<status status="PASS" start="2026-04-21T18:24:00.235708" elapsed="0.036640"/>
+</kw>
+<kw name="Lin Response Should Contain" owner="UDSLibrary">
+<arg>${r2}</arg>
+<arg>unfolded</arg>
+<doc>Assert LIN response data contains expected string.</doc>
+<status status="PASS" start="2026-04-21T18:24:00.272611" elapsed="0.000186"/>
+</kw>
+<kw name="Fold Mirrors" owner="uds_keywords">
+<kw name="Send Lin Command" owner="UDSLibrary">
+<msg time="2026-04-21T18:24:00.308713" level="INFO">${response} = ('ACK', 'mirror:folded')</msg>
+<var>${response}</var>
+<arg>mirror_fold</arg>
+<arg>fold</arg>
+<doc>Simulate sending a LIN command to a body control node.
+node: e.g. 'door_fl', 'seat_driver', 'mirror'
+command: e.g. 'lock', 'unlock', 'set_heat', 'set_massage'
+value: optional parameter (e.g. heat level 0-3)</doc>
+<status status="PASS" start="2026-04-21T18:24:00.273333" elapsed="0.035465"/>
+</kw>
+<kw name="Lin Response Should Be Ack" owner="UDSLibrary">
+<arg>${response}</arg>
+<doc>Assert LIN response is ACK.</doc>
+<status status="PASS" start="2026-04-21T18:24:00.309133" elapsed="0.000237"/>
+</kw>
+<return>
+<value>${response}</value>
+<status status="PASS" start="2026-04-21T18:24:00.309457" elapsed="0.000067"/>
+</return>
+<msg time="2026-04-21T18:24:00.309668" level="INFO">${r3} = ('ACK', 'mirror:folded')</msg>
+<var>${r3}</var>
+<doc>Sends LIN command to fold side mirrors</doc>
+<status status="PASS" start="2026-04-21T18:24:00.273102" elapsed="0.036590"/>
+</kw>
+<kw name="Lin Response Should Contain" owner="UDSLibrary">
+<arg>${r3}</arg>
+<arg>folded</arg>
+<doc>Assert LIN response data contains expected string.</doc>
+<status status="PASS" start="2026-04-21T18:24:00.309904" elapsed="0.000125"/>
+</kw>
+<doc>Confirm mirror transitions fold → unfold → fold without error</doc>
+<tag>lin</tag>
+<tag>mirror</tag>
+<tag>regression</tag>
+<status status="PASS" start="2026-04-21T18:24:00.197812" elapsed="0.112381"/>
+</test>
+<test id="s1-s5-t19" name="TC_LIN_040: Set Ambient Lighting To Full Brightness" line="149">
+<kw name="Set Ambient Lighting" owner="uds_keywords">
+<kw name="Send Lin Command" owner="UDSLibrary">
+<msg time="2026-04-21T18:24:00.346551" level="INFO">${response} = ('ACK', 'ambient_light:255')</msg>
+<var>${response}</var>
+<arg>ambient_light</arg>
+<arg>set_brightness</arg>
+<arg>${brightness}</arg>
+<doc>Simulate sending a LIN command to a body control node.
+node: e.g. 'door_fl', 'seat_driver', 'mirror'
+command: e.g. 'lock', 'unlock', 'set_heat', 'set_massage'
+value: optional parameter (e.g. heat level 0-3)</doc>
+<status status="PASS" start="2026-04-21T18:24:00.311232" elapsed="0.035368"/>
+</kw>
+<kw name="Lin Response Should Be Ack" owner="UDSLibrary">
+<arg>${response}</arg>
+<doc>Assert LIN response is ACK.</doc>
+<status status="PASS" start="2026-04-21T18:24:00.346751" elapsed="0.000134"/>
+</kw>
+<return>
+<value>${response}</value>
+<status status="PASS" start="2026-04-21T18:24:00.346937" elapsed="0.000068"/>
+</return>
+<msg time="2026-04-21T18:24:00.347132" level="INFO">${resp} = ('ACK', 'ambient_light:255')</msg>
+<var>${resp}</var>
+<arg>255</arg>
+<doc>Sets ambient light brightness 0-255 via LIN</doc>
+<status status="PASS" start="2026-04-21T18:24:00.310974" elapsed="0.036180"/>
+</kw>
+<kw name="Lin Response Should Contain" owner="UDSLibrary">
+<arg>${resp}</arg>
+<arg>255</arg>
+<doc>Assert LIN response data contains expected string.</doc>
+<status status="PASS" start="2026-04-21T18:24:00.347304" elapsed="0.000110"/>
+</kw>
+<doc>Set ambient light to maximum (255) and verify via readback</doc>
+<tag>ambient</tag>
+<tag>lighting</tag>
+<tag>lin</tag>
+<tag>regression</tag>
+<tag>smoke</tag>
+<status status="PASS" start="2026-04-21T18:24:00.310427" elapsed="0.037119"/>
+</test>
+<test id="s1-s5-t20" name="TC_LIN_041: Set Ambient Lighting To Low Level" line="155">
+<kw name="Set Ambient Lighting" owner="uds_keywords">
+<kw name="Send Lin Command" owner="UDSLibrary">
+<msg time="2026-04-21T18:24:00.379153" level="INFO">${response} = ('ACK', 'ambient_light:30')</msg>
+<var>${response}</var>
+<arg>ambient_light</arg>
+<arg>set_brightness</arg>
+<arg>${brightness}</arg>
+<doc>Simulate sending a LIN command to a body control node.
+node: e.g. 'door_fl', 'seat_driver', 'mirror'
+command: e.g. 'lock', 'unlock', 'set_heat', 'set_massage'
+value: optional parameter (e.g. heat level 0-3)</doc>
+<status status="PASS" start="2026-04-21T18:24:00.348516" elapsed="0.030728"/>
+</kw>
+<kw name="Lin Response Should Be Ack" owner="UDSLibrary">
+<arg>${response}</arg>
+<doc>Assert LIN response is ACK.</doc>
+<status status="PASS" start="2026-04-21T18:24:00.379507" elapsed="0.000236"/>
+</kw>
+<return>
+<value>${response}</value>
+<status status="PASS" start="2026-04-21T18:24:00.379827" elapsed="0.000081"/>
+</return>
+<msg time="2026-04-21T18:24:00.380117" level="INFO">${resp} = ('ACK', 'ambient_light:30')</msg>
+<var>${resp}</var>
+<arg>30</arg>
+<doc>Sets ambient light brightness 0-255 via LIN</doc>
+<status status="PASS" start="2026-04-21T18:24:00.348282" elapsed="0.031873"/>
+</kw>
+<kw name="Lin Response Should Contain" owner="UDSLibrary">
+<arg>${resp}</arg>
+<arg>30</arg>
+<doc>Assert LIN response data contains expected string.</doc>
+<status status="PASS" start="2026-04-21T18:24:00.380404" elapsed="0.000214"/>
+</kw>
+<doc>Set ambient light to dim setting (30) and verify</doc>
+<tag>ambient</tag>
+<tag>lighting</tag>
+<tag>lin</tag>
+<tag>regression</tag>
+<status status="PASS" start="2026-04-21T18:24:00.347740" elapsed="0.033092"/>
+</test>
+<test id="s1-s5-t21" name="TC_LIN_042: Turn Off Ambient Lighting" line="161">
+<kw name="Set Ambient Lighting" owner="uds_keywords">
+<kw name="Send Lin Command" owner="UDSLibrary">
+<msg time="2026-04-21T18:24:00.417295" level="INFO">${response} = ('ACK', 'ambient_light:200')</msg>
+<var>${response}</var>
+<arg>ambient_light</arg>
+<arg>set_brightness</arg>
+<arg>${brightness}</arg>
+<doc>Simulate sending a LIN command to a body control node.
+node: e.g. 'door_fl', 'seat_driver', 'mirror'
+command: e.g. 'lock', 'unlock', 'set_heat', 'set_massage'
+value: optional parameter (e.g. heat level 0-3)</doc>
+<status status="PASS" start="2026-04-21T18:24:00.381836" elapsed="0.035547"/>
+</kw>
+<kw name="Lin Response Should Be Ack" owner="UDSLibrary">
+<arg>${response}</arg>
+<doc>Assert LIN response is ACK.</doc>
+<status status="PASS" start="2026-04-21T18:24:00.417688" elapsed="0.000273"/>
+</kw>
+<return>
+<value>${response}</value>
+<status status="PASS" start="2026-04-21T18:24:00.418042" elapsed="0.000086"/>
+</return>
+<arg>200</arg>
+<doc>Sets ambient light brightness 0-255 via LIN</doc>
+<status status="PASS" start="2026-04-21T18:24:00.381612" elapsed="0.036692"/>
+</kw>
+<kw name="Set Ambient Lighting" owner="uds_keywords">
+<kw name="Send Lin Command" owner="UDSLibrary">
+<msg time="2026-04-21T18:24:00.454474" level="INFO">${response} = ('ACK', 'ambient_light:0')</msg>
+<var>${response}</var>
+<arg>ambient_light</arg>
+<arg>set_brightness</arg>
+<arg>${brightness}</arg>
+<doc>Simulate sending a LIN command to a body control node.
+node: e.g. 'door_fl', 'seat_driver', 'mirror'
+command: e.g. 'lock', 'unlock', 'set_heat', 'set_massage'
+value: optional parameter (e.g. heat level 0-3)</doc>
+<status status="PASS" start="2026-04-21T18:24:00.419119" elapsed="0.035406"/>
+</kw>
+<kw name="Lin Response Should Be Ack" owner="UDSLibrary">
+<arg>${response}</arg>
+<doc>Assert LIN response is ACK.</doc>
+<status status="PASS" start="2026-04-21T18:24:00.454692" elapsed="0.000168"/>
+</kw>
+<return>
+<value>${response}</value>
+<status status="PASS" start="2026-04-21T18:24:00.454922" elapsed="0.000051"/>
+</return>
+<msg time="2026-04-21T18:24:00.455140" level="INFO">${resp} = ('ACK', 'ambient_light:0')</msg>
+<var>${resp}</var>
+<arg>0</arg>
+<doc>Sets ambient light brightness 0-255 via LIN</doc>
+<status status="PASS" start="2026-04-21T18:24:00.418719" elapsed="0.036445"/>
+</kw>
+<kw name="Lin Response Should Contain" owner="UDSLibrary">
+<arg>${resp}</arg>
+<arg>0</arg>
+<doc>Assert LIN response data contains expected string.</doc>
+<status status="PASS" start="2026-04-21T18:24:00.455310" elapsed="0.000105"/>
+</kw>
+<doc>Set ambient brightness to 0 and confirm lights off</doc>
+<tag>ambient</tag>
+<tag>lighting</tag>
+<tag>lin</tag>
+<tag>regression</tag>
+<status status="PASS" start="2026-04-21T18:24:00.381082" elapsed="0.074475"/>
+</test>
+<test id="s1-s5-t22" name="TC_LIN_050: Set Front Left Window To Half Open" line="170">
+<kw name="Send Lin Command" owner="UDSLibrary">
+<msg time="2026-04-21T18:24:00.491148" level="INFO">${resp} = ('ACK', 'window_fl:position=50%')</msg>
+<var>${resp}</var>
+<arg>window_fl</arg>
+<arg>set_position</arg>
+<arg>50</arg>
+<doc>Simulate sending a LIN command to a body control node.
+node: e.g. 'door_fl', 'seat_driver', 'mirror'
+command: e.g. 'lock', 'unlock', 'set_heat', 'set_massage'
+value: optional parameter (e.g. heat level 0-3)</doc>
+<status status="PASS" start="2026-04-21T18:24:00.456356" elapsed="0.034894"/>
+</kw>
+<kw name="Lin Response Should Be Ack" owner="UDSLibrary">
+<arg>${resp}</arg>
+<doc>Assert LIN response is ACK.</doc>
+<status status="PASS" start="2026-04-21T18:24:00.491639" elapsed="0.000206"/>
+</kw>
+<kw name="Lin Response Should Contain" owner="UDSLibrary">
+<arg>${resp}</arg>
+<arg>50</arg>
+<doc>Assert LIN response data contains expected string.</doc>
+<status status="PASS" start="2026-04-21T18:24:00.492024" elapsed="0.000114"/>
+</kw>
+<doc>Set window position to 50% and verify via node status</doc>
+<tag>lin</tag>
+<tag>regression</tag>
+<tag>window</tag>
+<status status="PASS" start="2026-04-21T18:24:00.455802" elapsed="0.036479"/>
+</test>
+<test id="s1-s5-t23" name="TC_LIN_051: Close Front Right Window Fully" line="177">
+<kw name="Send Lin Command" owner="UDSLibrary">
+<msg time="2026-04-21T18:24:00.528484" level="INFO">${resp} = ('ACK', 'window_fr:position=0%')</msg>
+<var>${resp}</var>
+<arg>window_fr</arg>
+<arg>set_position</arg>
+<arg>0</arg>
+<doc>Simulate sending a LIN command to a body control node.
+node: e.g. 'door_fl', 'seat_driver', 'mirror'
+command: e.g. 'lock', 'unlock', 'set_heat', 'set_massage'
+value: optional parameter (e.g. heat level 0-3)</doc>
+<status status="PASS" start="2026-04-21T18:24:00.492988" elapsed="0.035591"/>
+</kw>
+<kw name="Lin Response Should Be Ack" owner="UDSLibrary">
+<arg>${resp}</arg>
+<doc>Assert LIN response is ACK.</doc>
+<status status="PASS" start="2026-04-21T18:24:00.529021" elapsed="0.000296"/>
+</kw>
+<kw name="Lin Response Should Contain" owner="UDSLibrary">
+<arg>${resp}</arg>
+<arg>0</arg>
+<doc>Assert LIN response data contains expected string.</doc>
+<status status="PASS" start="2026-04-21T18:24:00.529516" elapsed="0.000176"/>
+</kw>
+<doc>Set window position to 0% (fully closed) and verify</doc>
+<tag>lin</tag>
+<tag>regression</tag>
+<tag>window</tag>
+<status status="PASS" start="2026-04-21T18:24:00.492500" elapsed="0.037413"/>
+</test>
+<kw name="Close LIN Connection" owner="uds_keywords" type="TEARDOWN">
+<kw name="Close Lin Channel" owner="UDSLibrary">
+<msg time="2026-04-21T18:24:00.531186" level="INFO">[LIN] Channel closed</msg>
+<status status="PASS" start="2026-04-21T18:24:00.531066" elapsed="0.000180"/>
+</kw>
+<doc>Closes LIN channel</doc>
+<status status="PASS" start="2026-04-21T18:24:00.530767" elapsed="0.000553"/>
+</kw>
+<doc>LIN Bus Body Function Tests — Door Lock, Seat Heating, Massage, Mirrors, Ambient Light
+Validates LIN body control module (BCM) commands and state feedback
+LIN nodes: door_fl/fr/rl/rr, seat_heat_driver/passenger,
+seat_massage_driver/passenger, mirror_fold, ambient_light, window_fl/fr</doc>
+<status status="PASS" start="2026-04-21T18:23:59.391455" elapsed="1.139919"/>
+</suite>
+<status status="PASS" start="2026-04-21T18:23:56.696740" elapsed="3.835586"/>
+</suite>
+<statistics>
+<total>
+<stat pass="50" fail="0" skip="0">All Tests</stat>
+</total>
+<tag>
+<stat pass="3" fail="0" skip="0">ambient</stat>
+<stat pass="5" fail="0" skip="0">audio</stat>
+<stat pass="4" fail="0" skip="0">bluetooth</stat>
+<stat pass="1" fail="0" skip="0">camera</stat>
+<stat pass="2" fail="0" skip="0">display</stat>
+<stat pass="5" fail="0" skip="0">door</stat>
+<stat pass="3" fail="0" skip="0">dtc</stat>
+<stat pass="5" fail="0" skip="0">heating</stat>
+<stat pass="17" fail="0" skip="0">infotainment</stat>
+<stat pass="3" fail="0" skip="0">lighting</stat>
+<stat pass="23" fail="0" skip="0">lin</stat>
+<stat pass="5" fail="0" skip="0">massage</stat>
+<stat pass="3" fail="0" skip="0">mirror</stat>
+<stat pass="2" fail="0" skip="0">negative</stat>
+<stat pass="4" fail="0" skip="0">programming</stat>
+<stat pass="3" fail="0" skip="0">projection</stat>
+<stat pass="47" fail="0" skip="0">regression</stat>
+<stat pass="10" fail="0" skip="0">seat</stat>
+<stat pass="1" fail="0" skip="0">security</stat>
+<stat pass="3" fail="0" skip="0">session</stat>
+<stat pass="16" fail="0" skip="0">smoke</stat>
+<stat pass="2" fail="0" skip="0">tuner</stat>
+<stat pass="3" fail="0" skip="0">wifi</stat>
+<stat pass="2" fail="0" skip="0">window</stat>
+</tag>
+<suite>
+<stat name="Tests" id="s1" pass="50" fail="0" skip="0">Tests</stat>
+<stat name="Session Management" id="s1-s1" pass="3" fail="0" skip="0">Tests.Session Management</stat>
+<stat name="Dtc Management" id="s1-s2" pass="3" fail="0" skip="0">Tests.Dtc Management</stat>
+<stat name="Ecu Programming" id="s1-s3" pass="4" fail="0" skip="0">Tests.Ecu Programming</stat>
+<stat name="Infotainment Domain" id="s1-s4" pass="17" fail="0" skip="0">Tests.Infotainment Domain</stat>
+<stat name="Lin Body Functions" id="s1-s5" pass="23" fail="0" skip="0">Tests.Lin Body Functions</stat>
+</suite>
+</statistics>
+<errors>
+</errors>
+</robot>
